@@ -1,10 +1,8 @@
-import { glob } from 'glob';
-import * as fs from 'fs';
-import { execSync } from 'child_process';
+import * as fs from 'node:fs';
+import { execSync } from 'node:child_process';
 
 // Get and sort markdown files
-const markdownFiles = glob.sync('src/routes/chapters/*.md');
-markdownFiles.sort();
+const markdownFiles = fs.globSync('src/routes/chapters/*.md').sort();
 
 // Create new "markdown" file as string;
 const frontmatter = `---

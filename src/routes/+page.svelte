@@ -110,15 +110,18 @@
 	<li class="ml-12">
 		<a
 			class="text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-500 hover:underline"
-			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct.epub">ePub</a
+			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct.epub"
 		>
+			ePub
+		</a>
 	</li>
 	<li class="ml-12">
 		<a
 			class="text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-500 hover:underline"
 			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct-without-images.epub"
-			>ePub (w/o images)</a
 		>
+			ePub (w/o images)
+		</a>
 	</li>
 	<!--<li class="ml-12">
 		<a class="text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-500 hover:underline" href="/jeeves-hiked-the-pct.mobi">MOBI</a>
@@ -135,19 +138,25 @@
 	<li class="ml-12">
 		<a
 			class="text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-500 hover:underline"
-			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct-without-images.pdf">PDF (w/o images)</a
+			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct-without-images.pdf"
 		>
+			PDF (w/o images)
+		</a>
 	</li>
 	<li class="ml-12">
 		<a
 			class="text-blue-700 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-500 hover:underline"
-			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct.md">Markdown</a
+			href="https://cdn.jeeveshikedthepct.com/jeeves-hiked-the-pct.md"
 		>
+			Markdown
+		</a>
 	</li>
 </ul>
 
 <a
 	class="float-right mx-6 text-desert-800 hover:text-desert-900 dark:text-desert-100 dark:hover:text-desert-200 hover:underline"
-	href="/chapters/01-chapter-1">Start</a
+	href="/chapters/01-chapter-1"
 >
+	Start
+</a>
 <div class="clear-both"></div>

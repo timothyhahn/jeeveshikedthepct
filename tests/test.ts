@@ -29,9 +29,15 @@ for (const width of [390, 1440]) {
 			})
 		);
 		await page.goto(firstChapter, { waitUntil: 'domcontentloaded' });
+		const widePhoto = page.getByRole('img', {
+			name: 'The first of many lizards we would see through the desert',
+			exact: true
+		});
+		await expect(widePhoto).toHaveCSS('width', width === 390 ? '300px' : '610px');
 		const photo = page.getByRole('img', { name: mile100, exact: true });
 		await photo.scrollIntoViewIfNeeded();
 		await expect(photo).toHaveJSProperty('naturalWidth', 16);
+		await expect(photo).toHaveCSS('width', '300px');
 
 		if (width === 1440) {
 			const lightbox = page.locator('#modal');

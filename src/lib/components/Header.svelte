@@ -59,12 +59,12 @@
 
 		<!-- Main Dropdown menus -->
 		<div class="lg:flex hidden">
-			{#each parts as part}
+			{#each parts as part (part.id)}
 				<Dropdown name={part.name} part={part.id}>
-					{#each chaptersMap[part.id] ?? [] as chapter}
-						<DropdownItem link={`/chapters/${chapter.path}`} part={part.id}
-							>{chapter.meta.title}</DropdownItem
-						>
+					{#each chaptersMap[part.id] ?? [] as chapter (chapter.path)}
+						<DropdownItem link={`/chapters/${chapter.path}`} part={part.id}>
+							{chapter.meta.title}
+						</DropdownItem>
 					{/each}
 				</Dropdown>
 			{/each}
@@ -125,17 +125,18 @@
 				</div>
 				<div class="mt-6 flow-root">
 					<div class="-my-6 divide-y divide-jeeves-500/10">
-						{#each parts as part}
+						{#each parts as part (part.id)}
 							<div class="py-6">
 								<div class="font-bold py-3 {getPartClass(part.id)}">{part.name}</div>
-								{#each chaptersMap[part.id] ?? [] as chapter}
+								{#each chaptersMap[part.id] ?? [] as chapter (chapter.path)}
 									<a
 										data-sveltekit-reload
 										href={`/chapters/${chapter.path}`}
 										on:click={() => (showMobileMenu = false)}
 										class="mx-5 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-jeeves-100 hover:bg-jeeves-50 hover:text-jeeves-800"
-										>{chapter.meta.title}</a
 									>
+										{chapter.meta.title}
+									</a>
 								{/each}
 							</div>
 						{/each}

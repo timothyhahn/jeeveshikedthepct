@@ -38,7 +38,7 @@
 
 <article class="min-h-[70vh] m">
 	<h2 class="text-4xl py-3 mb-6">{data.title}</h2>
-	<hr class="border-1 mb-4 {horizontalRuleClass}" />
+	<hr class="mb-4 {horizontalRuleClass}" />
 
 	<svelte:component this={data.content} />
 </article>
@@ -47,17 +47,21 @@
 <nav class="flex items-center justify-between lg:px-32 mt-6 font-display" data-sveltekit-reload>
 	{#if data.previousChapter}
 		<div class="-mt-px flex w-0 flex-1">
-			<a class={getSectionClass(data.previousChapterSection)} href="/chapters/{data.previousChapter}">Previous</a>
+			<a
+				class={getSectionClass(data.previousChapterSection)}
+				href="/chapters/{data.previousChapter}"
+			>
+				Previous
+			</a>
 		</div>
 	{/if}
 	{#if data.nextChapter}
 		<div class="-mt-px flex w-0 flex-1 justify-end cursor-pointer">
-			<a class={getSectionClass(data.nextChapterSection)} href="/chapters/{data.nextChapter}">Next</a>
+			<a class={getSectionClass(data.nextChapterSection)} href="/chapters/{data.nextChapter}">
+				Next
+			</a>
 		</div>
 	{/if}
 </nav>
 
 <ImageLightbox />
-
-<!-- Hack because these classes appears to be tree-shaken out of the final result -->
-<div class="hidden mb-0 w-[300px] h-[300px] md:w-[610px] md:h-[610px]"></div>

@@ -33,7 +33,7 @@
 	</a>
 </li>
 
-<style lang="scss">
+<style>
 	.primary {
 		fill: #b2b7ff;
 	}

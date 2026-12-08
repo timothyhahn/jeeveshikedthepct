@@ -55,7 +55,7 @@
 	<div>
 		<button
 			type="button"
-			class="hover:cursor-pointer rounded px-2 py-1 text-xs font-semibold bg-jeeves-100 text-jeeves-800 dark:bg-jeeves-800 dark:text-jeeves-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+			class="hover:cursor-pointer rounded-sm px-2 py-1 text-xs font-semibold bg-jeeves-100 text-jeeves-800 dark:bg-jeeves-800 dark:text-jeeves-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
 			{highlightClass}
 			"
 			id="menu-button"
@@ -68,7 +68,7 @@
 	</div>
 	{#if show}
 		<div
-			class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-jeeves-100 text-jeeves-100 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+			class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-jeeves-100 text-jeeves-100 shadow-lg ring-1 ring-black/5 focus:outline-hidden"
 			role="menu"
 			aria-orientation="vertical"
 			aria-labelledby="menu-button"

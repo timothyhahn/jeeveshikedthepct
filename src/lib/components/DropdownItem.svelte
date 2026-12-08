@@ -32,5 +32,7 @@
 	class="{activityClass} block px-4 py-2 text-sm hover:cursor-pointer {highlightClass}"
 	role="menuitem"
 	tabindex="-1"
-	{id}><slot /></a
+	{id}
 >
+	<slot />
+</a>

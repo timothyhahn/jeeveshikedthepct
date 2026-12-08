@@ -1,6 +1,4 @@
-import 'dotenv/config';
-import { glob } from 'glob';
-import * as fs from 'fs';
+import * as fs from 'node:fs';
 import { default as FormData } from 'form-data';
 
 const CLOUDFLARE_API_KEY = process.env['CLOUDFLARE_API_KEY'];
@@ -9,7 +7,7 @@ const CLOUDFLARE_API_PATH = `/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/images
 const IMAGE_DELIVERY_URL = 'https://imagedelivery.net/dYSa6ZWs-G98WVtkaZGBFQ/';
 
 // Find all references to "content-photos" images in the markdown files
-const markdownFiles = glob.sync('src/routes/chapters/*.md');
+const markdownFiles = fs.globSync('src/routes/chapters/*.md');
 
 // For each file, find all references to "content-photos"
 const filesToProcess = [];
@@ -29,7 +27,7 @@ markdownFiles.forEach((file) => {
 for (const file of filesToProcess) {
 	const imagePath = file.imagePath;
 	console.log('Uploading image:', imagePath);
-	let form = new FormData();
+	const form = new FormData();
 	form.append('file', fs.createReadStream(imagePath));
 	form.append('metadata', JSON.stringify({ project: 'jeeveshikedthepct' }));
 
@@ -69,7 +67,7 @@ for (const file of filesToProcess) {
 
 	const res = await formPromise;
 	const result = JSON.parse(res);
-	let id = result['result']['id'];
+	const id = result['result']['id'];
 	file.cdnImagePath = `${IMAGE_DELIVERY_URL}${id}`;
 	console.log('Uploaded image:', file.cdnImagePath);
 	console.log('Updating file:', file.markdownFile);

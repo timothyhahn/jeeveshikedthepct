@@ -1,3 +1,15 @@
+# Generated files, local tools, and editor state
+.pi/
+.idea/
+.svelte-kit/
+build/
+outputs/
+test-results/
+playwright-report/
+
+# Preserve editorial formatting in the journal source
+src/routes/chapters/*.md
+
 # Ignore files for PNPM, NPM and YARN
 pnpm-lock.yaml
 package-lock.json

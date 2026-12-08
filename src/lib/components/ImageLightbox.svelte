@@ -30,10 +30,10 @@
 				closeImage();
 			}
 			if (event.key === 'ArrowLeft') {
-				goLeft(selectedIndex);
+				goLeft();
 			}
 			if (event.key === 'ArrowRight') {
-				goRight(selectedIndex);
+				goRight();
 			}
 		};
 
@@ -61,16 +61,16 @@
 
 	$: if (image && modalImage) {
 		if (modalImage.complete) {
-			setTimeout(() => {
-				loading = false;
-			}, 10000);
+			finishLoading();
 		} else {
-			modalImage.addEventListener('load', () => {
-				setTimeout(() => {
-					loading = false;
-				}, 10000);
-			});
+			modalImage.addEventListener('load', finishLoading, { once: true });
 		}
+	}
+
+	function finishLoading() {
+		setTimeout(() => {
+			loading = false;
+		}, 10000);
 	}
 
 	$: if (image && width >= 768) {
@@ -88,7 +88,7 @@
 		selectedIndex = 0;
 	}
 
-	function goLeft(_: number) {
+	function goLeft() {
 		loading = true;
 		if (selectedIndex === 0) {
 			selectedIndex = images.length - 1;
@@ -97,7 +97,7 @@
 		}
 	}
 
-	function goRight(_: number) {
+	function goRight() {
 		loading = true;
 		if (selectedIndex === images.length - 1) {
 			selectedIndex = 0;
@@ -114,36 +114,30 @@
 	<div
 		id="modal"
 		bind:this={modal}
-		class="hidden fixed top-0 left-0 z-50 w-screen h-screen bg-gray-900 bg-opacity-90 sm:flex justify-center items-center"
+		class="hidden fixed top-0 left-0 z-50 w-screen h-screen bg-gray-900/90 sm:flex justify-center items-center"
 	>
-		<button class="fixed z-60 top-1 right-3 text-white text-3xl font-bold" on:click={closeImage}
-			>&times
+		<button class="fixed z-60 top-1 right-3 text-white text-3xl font-bold" on:click={closeImage}>
+			&times
 		</button>
 		<div class="h-[100vh] my-auto flex flex-col" bind:this={display}>
 			<div
-				class="text-center text-jeeves-100 text-xl h-[3%] mt-12 align-middle flex-shrink font-display"
+				class="text-center text-jeeves-100 text-xl h-[3%] mt-12 align-middle shrink font-display"
 			>
 				{#if image.caption}
 					{image.caption}
 				{/if}
 			</div>
 			{#if images.length > 1}
-				<button
-					class="text-white fixed left-1.5 xl:left-12 top-12 xl:top-1/2"
-					on:click={() => {
-						goLeft(selectedIndex);
-					}}>&#60;</button
-				>
+				<button class="text-white fixed left-1.5 xl:left-12 top-12 xl:top-1/2" on:click={goLeft}>
+					&#60;
+				</button>
 			{/if}
 			{#if images.length > 1}
-				<button
-					class="text-white fixed right-1.5 xl:right-12 top-12 xl:top-1/2"
-					on:click={() => {
-						goRight(selectedIndex);
-					}}>&#62;</button
-				>
+				<button class="text-white fixed right-1.5 xl:right-12 top-12 xl:top-1/2" on:click={goRight}>
+					&#62;
+				</button>
 			{/if}
-			<div class="mt-3 h-[85%] flex-grow flex justify-center">
+			<div class="mt-3 h-[85%] grow flex justify-center">
 				{#key selectedIndex}
 					<picture>
 						<source srcset={largeImageAvif} type="image/avif" />

@@ -16,7 +16,7 @@
 	<span
 		class="flex flex-wrap justify-center gap-[10px] after:content-[''] after:basis-[300px] my-3 {className}"
 	>
-		{#each images as image, i}
+		{#each images as image, i (image.imageUri)}
 			<Image {image} size={300} index={i} on:openImageModel={openImageModal} />
 		{/each}
 	</span>
@@ -24,7 +24,7 @@
 	<span
 		class="flex flex-wrap justify-center gap-[10px] after:content-[''] after:basis-[300px] my-3 {className}"
 	>
-		{#each images.slice(0, -1) as image, i}
+		{#each images.slice(0, -1) as image, i (image.imageUri)}
 			<Image {image} size={300} index={i} on:openImageModel={openImageModal} />
 		{/each}
 		<Image

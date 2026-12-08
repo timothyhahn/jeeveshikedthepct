@@ -4,7 +4,9 @@ type ChapterMetadata = { title: string; part: Chapter };
 export type ChapterSummary = { meta: ChapterMetadata; path: string };
 
 export const fetchMarkdownPosts = async (): Promise<ChapterSummary[]> => {
-	const allChapterFiles = import.meta.glob<{ metadata: ChapterMetadata }>('/src/routes/chapters/*.md');
+	const allChapterFiles = import.meta.glob<{ metadata: ChapterMetadata }>(
+		'/src/routes/chapters/*.md'
+	);
 	const chapters = await Promise.all(
 		Object.entries(allChapterFiles)
 			.filter((path) => {
