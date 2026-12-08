@@ -150,4 +150,4 @@
 	class="float-right mx-6 text-desert-800 hover:text-desert-900 dark:text-desert-100 dark:hover:text-desert-200 hover:underline"
 	href="/chapters/01-chapter-1">Start</a
 >
-<div class="clear-both" />
+<div class="clear-both"></div>
