@@ -6,8 +6,8 @@
 	export let images: ImageType[];
 	export let className: string = '';
 
-	function openImageModal(event) {
-		const index: number = event.detail.index;
+	function openImageModal(event: CustomEvent<{ index: number }>) {
+		const { index } = event.detail;
 		displayImage.set({ images, index });
 	}
 </script>

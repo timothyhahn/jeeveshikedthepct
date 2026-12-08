@@ -1,17 +1,8 @@
 <script lang="ts">
-	import { type ComponentType } from 'svelte';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
-	import { type Chapter as PartChapter } from '$lib';
+	import type { PageData } from './$types';
 
-	type Chapter = {
-		title: string;
-		part: PartChapter;
-		content: ComponentType;
-		nextChapter: null | string;
-		previousChapter: null | string;
-	};
-
-	export let data: Chapter;
+	export let data: PageData;
 
 	let horizontalRuleClass = '';
 	$: if (data.part === 'desert') {
@@ -26,7 +17,7 @@
 		horizontalRuleClass = 'border-end-200 dark:border-end-400';
 	}
 
-	function getSectionClass(section: string) {
+	function getSectionClass(section: PageData['nextChapterSection']) {
 		if (section === 'desert') {
 			return 'text-desert-800 hover:text-desert-900 dark:text-desert-100 dark:hover:text-desert-200';
 		} else if (section === 'sierras') {

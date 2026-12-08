@@ -1,19 +1,12 @@
 <script lang="ts">
 	import DropdownItem from '$lib/components/DropdownItem.svelte';
 	import Dropdown from '$lib/components/Dropdown.svelte';
-	import { type Chapter as ChapterPart } from '$lib';
+	import type { Chapter as ChapterPart } from '$lib';
+	import type { ChapterSummary } from '$lib/utils';
 
-	type Chapter = {
-		meta: {
-			title: string;
-			part: string;
-		};
-		path: string;
-	};
-
-	export let chapters: Chapter[];
-	const chaptersMap = {};
-	const parts = [
+	export let chapters: ChapterSummary[];
+	const chaptersMap: Partial<Record<ChapterPart, ChapterSummary[]>> = {};
+	const parts: { name: string; id: ChapterPart }[] = [
 		{ name: 'Part 1 - The Desert', id: 'desert' },
 		{ name: 'Part 2 - The Sierras', id: 'sierras' },
 		{ name: 'Part 3 - Northern California and Fires', id: 'norcal' },
@@ -22,11 +15,7 @@
 	];
 
 	chapters.forEach((chapter) => {
-		if (!chaptersMap[chapter.meta.part]) {
-			chaptersMap[chapter.meta.part] = [chapter];
-		} else {
-			chaptersMap[chapter.meta.part].push(chapter);
-		}
+		(chaptersMap[chapter.meta.part] ??= []).push(chapter);
 	});
 
 	// Mobile menu switch
@@ -72,7 +61,7 @@
 		<div class="lg:flex hidden">
 			{#each parts as part}
 				<Dropdown name={part.name} part={part.id}>
-					{#each chaptersMap[part.id] as chapter}
+					{#each chaptersMap[part.id] ?? [] as chapter}
 						<DropdownItem link={`/chapters/${chapter.path}`} part={part.id}
 							>{chapter.meta.title}</DropdownItem
 						>
@@ -139,7 +128,7 @@
 						{#each parts as part}
 							<div class="py-6">
 								<div class="font-bold py-3 {getPartClass(part.id)}">{part.name}</div>
-								{#each chaptersMap[part.id] as chapter}
+								{#each chaptersMap[part.id] ?? [] as chapter}
 									<a
 										data-sveltekit-reload
 										href={`/chapters/${chapter.path}`}

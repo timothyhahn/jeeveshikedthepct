@@ -23,17 +23,19 @@
 	}
 
 	onMount(() => {
-		const handleOutsideClick = (event) => {
-			if (show && !dom?.contains(event.target)) {
+		const handleOutsideClick = (event: MouseEvent) => {
+			const target = event.target;
+			if (!(target instanceof Node)) return;
+			if (show && !dom?.contains(target)) {
 				show = false;
 			}
 
-			if (show && subitem?.contains(event.target)) {
+			if (show && subitem?.contains(target)) {
 				show = false;
 			}
 		};
 
-		const handleEscape = (event) => {
+		const handleEscape = (event: KeyboardEvent) => {
 			if (show && event.key === 'Escape') {
 				show = false;
 			}

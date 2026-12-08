@@ -3,7 +3,8 @@
 	import type { Image } from '$lib/image';
 	import { onDestroy, onMount } from 'svelte';
 
-	let images: Image[];
+	let images: Image[] = [];
+	let image: Image | undefined;
 	let selectedIndex: number;
 	let width: number;
 	let loading = true;
@@ -26,7 +27,7 @@
 	onMount(() => {
 		const handleKeys = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') {
-				closeImage(image);
+				closeImage();
 			}
 			if (event.key === 'ArrowLeft') {
 				goLeft(selectedIndex);
@@ -41,7 +42,7 @@
 				return;
 			}
 			if (modal.contains(event.target as Node) && !display.contains(event.target as Node)) {
-				closeImage(image);
+				closeImage();
 			}
 		};
 
@@ -77,15 +78,14 @@
 	}
 
 	$: if (width < 768) {
-		closeImage(images);
+		closeImage();
 	}
 
-	function closeImage(_: Image[]) {
+	function closeImage() {
 		displayImage.set(null);
 		document.body.classList.remove('overflow-hidden');
 		images = [];
 		selectedIndex = 0;
-		image = null;
 	}
 
 	function goLeft(_: number) {

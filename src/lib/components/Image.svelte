@@ -10,7 +10,7 @@
 
 	let loading = true;
 
-	const dispatch = createEventDispatcher();
+	const dispatch = createEventDispatcher<{ openImageModel: { index: number } }>();
 
 	$: if (imgElement) {
 		if (imgElement.complete) {
@@ -27,7 +27,7 @@
 	$: publicImageWebp = publicImageUri.replace('.jpeg', '.webp');
 	$: largeImageUri = `${image.imageUri.replace('.jpeg', '-large.jpeg')}`;
 
-	function openImageModal(event, index: number) {
+	function openImageModal(event: MouseEvent, index: number) {
 		event.preventDefault();
 		// Only open on sm and above
 		if (window.innerWidth <= 768) return;

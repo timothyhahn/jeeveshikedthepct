@@ -1,7 +1,8 @@
 import { fetchMarkdownPosts } from '$lib/utils';
 import { error } from '@sveltejs/kit';
+import type { PageLoad } from './$types';
 
-export async function load({ params }) {
+export const load = (async ({ params }) => {
 	if (params.slug === '00-introduction') {
 		error(404);
 	}
@@ -34,6 +35,6 @@ export async function load({ params }) {
 		nextChapter,
 		nextChapterSection,
 		previousChapter,
-		previousChapterSection,
+		previousChapterSection
 	};
-}
+}) satisfies PageLoad;

@@ -1,5 +1,10 @@
-export const fetchMarkdownPosts = async () => {
-	const allChapterFiles = import.meta.glob('/src/routes/chapters/*.md');
+import type { Chapter } from '$lib';
+
+type ChapterMetadata = { title: string; part: Chapter };
+export type ChapterSummary = { meta: ChapterMetadata; path: string };
+
+export const fetchMarkdownPosts = async (): Promise<ChapterSummary[]> => {
+	const allChapterFiles = import.meta.glob<{ metadata: ChapterMetadata }>('/src/routes/chapters/*.md');
 	const chapters = await Promise.all(
 		Object.entries(allChapterFiles)
 			.filter((path) => {
@@ -7,7 +12,7 @@ export const fetchMarkdownPosts = async () => {
 			})
 			.map(async ([path, resolver]) => {
 				const { metadata } = await resolver();
-				const postPath = path.split('/').pop().split('.').shift();
+				const postPath = path.slice(path.lastIndexOf('/') + 1, -'.md'.length);
 
 				return {
 					meta: metadata,

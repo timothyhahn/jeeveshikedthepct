@@ -1,6 +1,7 @@
 import { visit } from 'unist-util-visit';
 
-function toImagesNode(images, position) {
+/** @param {import('mdast').Image[]} images @returns {import('mdast').Html} */
+function toImagesNode(images) {
 	let imagesComponent = '<Images images={[\n';
 
 	images.forEach((image) => {
@@ -15,17 +16,19 @@ function toImagesNode(images, position) {
 
 	return {
 		type: 'html',
-		value: imagesComponent,
-		position: position
+		value: imagesComponent
 	};
 }
 
+/** @param {import('mdast').RootContent} node */
 function isPartOfImages(node) {
 	return node.type === 'image' || (node.type === 'text' && node.value === '\n');
 }
 export default function remarkConvertImgToImagesComponent() {
+	/** @param {import('mdast').Root} tree */
 	return function (tree) {
-		visit(tree, 'image', (node, index, parent) => {
+		visit(tree, 'image', (_node, index, parent) => {
+			if (index === undefined || !parent) return;
 			// Find position of the next non-image node
 			let position = index + 1;
 			while (position < parent.children.length && isPartOfImages(parent.children[position])) {
@@ -33,15 +36,14 @@ export default function remarkConvertImgToImagesComponent() {
 			}
 
 			// Extract all images from current index to position of next non-image node into an array
-			let images = [];
-			for (let i = index; i < position; i++) {
-				if (parent.children[i].type === 'image') {
-					images.push(parent.children[i]);
-				}
+			/** @type {import('mdast').Image[]} */
+			const images = [];
+			for (const child of parent.children.slice(index, position)) {
+				if (child.type === 'image') images.push(child);
 			}
 
 			// Replace the images with the Images component
-			parent.children.splice(index, position - index, toImagesNode(images, index));
+			parent.children.splice(index, position - index, toImagesNode(images));
 		});
 	};
 }
