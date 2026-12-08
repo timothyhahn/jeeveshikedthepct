@@ -1,7 +1,14 @@
 ---
 title: 'Afterword'
 part: 'end'
+trailMap: true
 ---
+
+<script lang="ts">
+import TrailPulse from '$lib/components/TrailPulse.svelte';
+</script>
+
+<TrailPulse label="Timberline Lodge · finish" mile={2100} />
 
 Whenever things got really hard on the PCT, I would use this trick where I would imagine that I was already done. When I
 imagined the end, I expected it to be at the Canadian border. I saw myself surrounded by friends, having completed

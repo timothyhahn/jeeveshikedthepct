@@ -1,11 +1,15 @@
 ---
 title: 'Intermission 4 - Ashland'
 part: 'end'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Ashland" />
 
 Upon arriving in Ashland, I found out that my previous hiking partner, Cool Rocks, was also in Ashland, albeit going
 southbound. I wanted to meet up with her, but I had slightly inflamed tonsils and a sore throat, so before hanging out I

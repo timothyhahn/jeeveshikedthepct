@@ -1,11 +1,15 @@
 ---
 title: 'Chapter 5: Kennedy Meadows to Bishop'
 part: 'sierras'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Kennedy Meadows South" mile={703.4} />
 
 The first few miles out of Kennedy Meadows felt suspiciously like the desert still. Once we entered Inyo National
 Forest, however, the landscape changed drastically, with beautiful meadows and creeks pressed up against the Sierras.
@@ -29,6 +33,8 @@ mother had sent him.
 A strong 45 miles into the Sierra Nevada, we pushed up to 12k feet of elevation, where the group finally felt the
 lack of oxygen. The temperature cooled dramatically, partially because of an incoming cold front.
 
+<TrailPulse label="Chicken Spring Lake" mile={752} walkedFrom={703.4} />
+
 Here, however, we came across our first alpine lake: Chicken Springs Lake. The lake was freezing cold, but I still
 soaked my feet to help them reduce in size, as my foot size had grown a full size since starting. Ant Man and Giggles,
 being insane, dove straight in.
@@ -49,10 +55,14 @@ our warmer clothing. I unfortunately realized that I had eaten through my food m
 and while the exit to Bishop was only a few days away, we also wanted to add the optional trek to Mt Whitney - the
 highest point in the continental US.
 
+<TrailPulse label="Whitney junction · Crabtree Meadow" mile={768.2} walkedFrom={752} />
+
 At the junction to Crabtree Meadow, we took the turn towards Mt Whitney and set up camp at the base. We originally
 planned to start the climb shortly after midnight to reach the peak at sunrise, but as the temperature plummeted quickly to
 20 degrees and multiple climbers of Mt Whitney the day before our ascent required medical assistance due to hypothermia,
 we thought better of our original plan.
+
+<TrailPulse label="Mount Whitney side trip" />
 
 Instead, we woke to a frozen and dark meadow just before sunrise and gingerly packed every extra layer of clothing and
 insulation we could as we began the steep climb up to the peak of Mt Whitney. Running out of food, I ate a single 
@@ -87,8 +97,12 @@ get back down as the weather worsened.
 
 ![Made it to the top](https://cdn.jeeveshikedthepct.com/images/d7da3dc6-5b96-481f-a10f-cd7de7a37600.jpeg)
 
+<TrailPulse label="Back at the Whitney junction" mile={768.2} jump />
+
 Once I returned to Crabtree Meadow, I briefly reunited with Cool Rocks before I weakly attempted to continue to the PCT.
 I hiked a few miles on my own before setting up camp alone.
+
+<TrailPulse label="Forester Pass" mile={780.7} walkedFrom={768.2} />
 
 The next day grew even colder, cold enough to kill Ant Man's phone, and after I caught up to the group, we trudged on 
 towards Forester Pass, the highest point directly on the PCT. The stunning views from the top rewarded us for the day, 
@@ -110,6 +124,8 @@ while I tried not to think about how I only had one more meal in my pack, with n
 
 ![Jeeves, Willow, Giggles, Black Widow, Ant Man, and some guy](https://cdn.jeeveshikedthepct.com/images/086c69f2-80d3-4ca8-89da-ca399fb45600.jpeg)
 
+<TrailPulse label="Kearsarge cutoff · Bullfrog Lake Trail" mile={788.6} walkedFrom={780.7} />
+
 After a quick descent to King's Canyon, past beautiful glacier melt waterfalls, we needed to climb up towards Kearsarge 
 Pass, stopping at one of the last campsites on our way out. That evening, I made the most of my last meal and 
 miraculously found a few extra snacks, which I then shared with Gibb and Sandals, who also had run out of food.
@@ -123,6 +139,8 @@ miraculously found a few extra snacks, which I then shared with Gibb and Sandals
 ![](https://cdn.jeeveshikedthepct.com/images/11990821-ccd7-4440-91ea-476c782e4d00.jpeg)
 
 ![Just before the cutoff to Kearsarge Pass](https://cdn.jeeveshikedthepct.com/images/02da0690-2f4d-4bc9-38ec-e80aa228d900.jpeg)
+
+<TrailPulse label="Off trail toward Bishop" />
 
 The next morning we reached Onion Valley trailhead and were able to get a ride down to Independence, where I ran into
 Flamingo Kid once again, but struggled to get a ride down the highway to Bishop. Once we did, I immediately ran over to

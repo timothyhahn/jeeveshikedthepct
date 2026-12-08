@@ -1,11 +1,15 @@
 ---
 title: 'Chapter 4: Tehachapi to Kennedy Meadows'
 part: 'desert'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Tehachapi" />
 
 Tehachapi was another zero, and I spent most of the day recovering my feet and popping blisters. Cool Rocks brought over
 Carnation Instant Breakfast for Ant Man and we hung out in town before saying our goodbyes, as she planned to stay in
@@ -14,6 +18,8 @@ Tehachapi one more day.
 ![Ant Man reading at the bar](https://cdn.jeeveshikedthepct.com/images/7fd00dd7-9ba2-401e-dc45-b3008fdce100.jpeg)
 
 ![Cheesing with Cool Rocks](https://cdn.jeeveshikedthepct.com/images/83d3bf06-ccd8-4eda-6d35-e147f1888600.jpeg)
+
+<TrailPulse label="Back on trail outside Tehachapi" mile={566.4} jump />
 
 For our final push through the desert, we got a hitch back to the PCT and were immediately met by extreme winds and heat
 advisories. Here, Dylan departed the group, while the rest of us stuck together tighter than ever, thanks to much longer
@@ -57,15 +63,21 @@ could think to do, apart from boiling our water.
 
 ![Setting up camp at a water cache](https://cdn.jeeveshikedthepct.com/images/7302bb4f-f84c-4f58-0424-efdfb4a03d00.jpeg)
 
+<TrailPulse label="Walker Pass" mile={652.5} walkedFrom={566.4} />
+
 As our morale dropped a few miles before Walker Pass, the only major road crossing in this section, I hiked ahead of the
 group and got a hitch into Inyokern. The campground at Walker Pass was bleak, so I went to the gas station/grocery store
 in town and filled a shopping cart with fresh water, beverages, and ice cream as a morale boost for not just my trail
 family, but also for some of the other hikers I had been around.
 
+<TrailPulse label="Inyokern" />
+
 Once loaded, however, I had difficulty getting a hitch back, until Floss, who had been eating at a nearby restaurant,
 came up to me and asked what I was doing. I explained, and he called a woman who lived in Ridgecrest to come pick us up.
 We found out that Roadrunner had been caring for many of the hikers who had gotten sick, despite not having any direct
 connections to the trail itself.
+
+<TrailPulse label="Back at Walker Pass" mile={652.5} jump />
 
 Back at Walker Pass, I shared my goods with the group, as well as Foxy and Trippy, and several other hikers I hadn't met
 yet. Car campers also joined us, and none of us could get solid rest with the level of noise they brought with them.
@@ -108,6 +120,8 @@ brief glimpses of the Sierra Nevada, let us know we were close to completing the
 
 Our final night in the desert, we camped about 10 miles away from Kennedy Meadows. Despite the heat, biting ants, and
 brutal landscape, we all soaked in the last hours of our time in the desert section of the PCT.
+
+<TrailPulse label="Kennedy Meadows South" mile={703.4} walkedFrom={652.5} />
 
 As the trail briefly turned into roads leading to Kennedy Meadows, I teared up, incredibly proud of myself and knowing
 that if I could make it here, I could finish the entire thing.

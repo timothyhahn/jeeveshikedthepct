@@ -32,6 +32,8 @@ export const load = (async ({ params }) => {
 		content,
 		title,
 		part,
+		slug: params.slug,
+		trailMap: chapter.metadata.trailMap === true,
 		nextChapter,
 		nextChapterSection,
 		previousChapter,

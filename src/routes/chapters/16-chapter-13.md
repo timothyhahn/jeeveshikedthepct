@@ -1,14 +1,20 @@
 ---
 title: 'Chapter 13 - Mt Shasta to Ashland'
 part: 'end'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Leaving Mount Shasta" />
 
 I attempted to take a bus back from Mt Shasta to the trailhead instead of a hitch. This ended with me walking along the
 shoulder of the busy-ish I-5, hoping I didn't join the roadkill or get pulled over by a cop.
+
+<TrailPulse label="Back at Soda Creek Road" mile={1502.4} jump />
 
 Making it back to Soda Springs Road, I looked at where I had left Northern California what felt like a lifetime ago.
 Then, I turned back north, climbing into Castle Crags. The smoke was much better than yesterday, and I felt as though I
@@ -49,6 +55,8 @@ and had to talk myself into continuing, as I was too tired to feel motivated on 
 satellite device, I had enough strength to push on. As I crossed a dirt road trailhead, I predictably saw nobody and my
 heart sank further, as I was dying for any conversation.
 
+<TrailPulse label="Highway 3" mile={1561.8} walkedFrom={1502.4} />
+
 On the other side of the trailhead, I noticed someone had formed an arrow out of sticks, pointing to the right side of
 the trail. I followed a few more arrows about 20 feet off the trail and found a lockbox someone had left full of
 Gatorades, snacks, and medical supplies. This brought me incredible joy and tears to my eyes.
@@ -71,8 +79,11 @@ eerily silent.
 
 A few turns on the trail before Etna, I met Janika, who also was deprived of human contact for the last few days, and
 she spoke nonstop for hours as we hiked together. She had already resupplied at Etna, back at the road where I first met
-Jerry, so she was planning on continuing. When I arrived at the usual hitching spot to Etna, the road was empty, so I
-called Jerry.
+Jerry, so she was planning on continuing.
+
+<TrailPulse label="Etna access" mile={1601} walkedFrom={1561.8} />
+
+When I arrived at the usual hitching spot to Etna, the road was empty, so I called Jerry.
 
 ![Entering the Trinity Alps](https://cdn.jeeveshikedthepct.com/images/6d45c6ee-8e08-496a-f6c3-492100375f00.jpeg)
 
@@ -94,11 +105,15 @@ learned that there was supposedly a new fire north of Seiad Valley, my next dest
 the last bit of Northern California and with the fires still raging in Oregon, I figured that this would be the end. I
 was so sure this was the end that I announced to some friends that I was done with the PCT.
 
+<TrailPulse label="Etna" />
+
 Derek, who worked at the Etna motel, heard me out as I explained why I was quitting. He told me to wait while he
 contacted some CalFire workers who were staying in town. They informed me they didn't think the fire reported above
 Seiad Valley existed and was instead an incorrectly filed report. That evening, it also rained heavily in Oregon. These
 two factors gave me the tiniest sliver of hope and with that, I left Etna to see what the conditions were like in Seiad
 Valley.
+
+<TrailPulse label="Back on trail outside Etna" mile={1601} jump />
 
 The trail once again had no people, but brought even more bear encounters. They weren't interested in me, however, and
 made a run for it as I approached, as they searched for more late season food. On the way to Seiad Valley, the trail
@@ -132,6 +147,8 @@ Early in the morning, I was packing up and perked up to the voice of Stellar Jay
 introduced me to her hiking partner, Unfiltered, and I realized I had already met Unfiltered. Not on the PCT, but during
 a winter hiking skills course in Colorado earlier that year.
 
+<TrailPulse label="Seiad Valley" mile={1657.4} walkedFrom={1601} />
+
 We walked down to Seiad Valley, chasing off the neighborhood dogs who desperately wanted to bite us, ignoring the stares
 of the less than hospitable locals. The general store, despite being partially closed from one of the workers falling
 ill, was much more welcoming, and we hung out at the picnic tables until the worst of the heat passed.
@@ -144,9 +161,13 @@ I got stung several more times on my last day in California, which left me semi-
 heightened when I suddenly heard bells all around me, with no apparent source in sight. Eventually, I realized the trail
 went through a cow field, and the creepy bell noises were actually from cowbells.
 
+<TrailPulse label="California–Oregon border" mile={1693.2} walkedFrom={1657.4} />
+
 As I made the ultimate last climb out of California to the Oregon border, I found Janika sitting at the sign. We sat in
 relative silence for a prolonged time until Unfiltered and Stellar Jay joined us. After reflecting for just a bit more,
 we raced out of California and the trail eventually took us to Highway 99, where we rode into Ashland.
+
+<TrailPulse label="Ashland access" mile={1720.2} walkedFrom={1693.2} />
 
 ![Seiad Valley](https://cdn.jeeveshikedthepct.com/images/0fa0fec7-0695-4451-3caa-9d2a450a2800.jpeg)
 

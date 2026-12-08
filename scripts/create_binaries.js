@@ -16,7 +16,10 @@ let completeBookWithoutImages = frontmatter;
 
 // Add header fields
 markdownFiles.forEach((file) => {
-	const contents = fs.readFileSync(file, 'utf8').split('\n');
+	const contents = fs
+		.readFileSync(file, 'utf8')
+		.replace(/^[\t ]*<TrailPulse\b[^>]*\/>[\t ]*(?:\r?\n|$)/gm, '')
+		.split('\n');
 
 	const chapterImages = [];
 

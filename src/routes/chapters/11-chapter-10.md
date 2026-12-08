@@ -1,14 +1,21 @@
 ---
 title: 'Chapter 10 - Timberline Lodge to Chinook Pass'
 part: 'cascades'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
 
-Shapes, Magma, and I left Timberline Lodge after high-fiving the sign outside. We hiked together to Ramona Falls, and to
-my surprise, I found Foxy, Trippy, and Divebomb there. Traveling north together, the trail became more and more crowded,
+<TrailPulse label="Timberline Lodge" mile={2100} jump />
+
+Shapes, Magma, and I left Timberline Lodge after high-fiving the sign outside.
+
+<TrailPulse label="Ramona Falls" mile={2111.5} walkedFrom={2100} />
+
+We hiked together to Ramona Falls, and to my surprise, I found Foxy, Trippy, and Divebomb there. Traveling north together, the trail became more and more crowded,
 as many others also skipped ahead to northern Oregon. Hikers who had already made it to northern Oregon by this point
 before the fires were vocally annoyed by the crowded conditions.
 
@@ -16,6 +23,8 @@ Due to every reasonable campsite being taken, Magma, Shapes and I chose to spend
 without setting up our tents. This was a challenge at times, as I was particularly attractive to the mosquitoes that
 swarmed at sunset. This practice, cowboy camping, was something I did do here and there, but the bugs had been too rough
 lately for this.
+
+<TrailPulse label="Tunnel Falls" mile={2147.9} walkedFrom={2111.5} />
 
 We took a side trail to Tunnel Falls, where Magma and I found a nice swimming hole just before Cascade Locks and made
 the call to spend the night there. We originally hoped to finally set up our tents before two hikers apologetically
@@ -34,8 +43,13 @@ along Eagle Creek.
 
 ![Magma can nap anywhere, even at Tunnel Falls](https://cdn.jeeveshikedthepct.com/images/7705542f-d519-430f-5344-add79edef300.jpeg)
 
-Cascade Locks had a small store and way too many hikers, so I purchased snacks and ice creams for everyone. Together,
-Magma, Shapes, Foxy, Trippy, and Divebomb walked over the Bridge of the Gods, leaving Oregon for Washington.
+<TrailPulse label="Cascade Locks" mile={2149.8} walkedFrom={2147.9} />
+
+Cascade Locks had a small store and way too many hikers, so I purchased snacks and ice creams for everyone.
+
+<TrailPulse label="Bridge of the Gods" mile={2150} walkedFrom={2149.8} />
+
+Together, Magma, Shapes, Foxy, Trippy, and Divebomb walked over the Bridge of the Gods, leaving Oregon for Washington.
 
 The trail remained crowded, and a few miles past our original campsite target Magma, Shapes, and I did our best to find
 any place we could squeeze ourselves in to sleep in. We started a rhythm where Magma would hike incredibly fast, but
@@ -61,6 +75,8 @@ us camping most nights together and getting chances to eat meals together.
 
 ![Magma](https://cdn.jeeveshikedthepct.com/images/30c2c67e-7319-4775-2476-a0b5044d5e00.jpeg)
 
+<TrailPulse label="Panther Creek Campground" mile={2185.2} walkedFrom={2150} />
+
 When we got to Panther Creek Campground, there were designated PCT hiker campsites that were free, but as the campsite
 was overflowing, I paid the hosts for extra campsites that were empty that evening and told them to direct other PCT
 hikers to any of the now reserved sites. Despite this extra capacity, Magma, Shapes, and I stuck to cowboy camping next
@@ -71,18 +87,29 @@ point. This was also my 100th day on trail, so I decided to see how hard I could
 mosquitoes were infuriating and the mediocre lakes only made things worse.
 
 I aimed for at least 35 miles, to put myself into a good position to get into Trout Lake early, and hiked well into the
-evening, leaving Magma and Shapes behind. Just shy of 40 miles, I reached Mosquito Creek just before midnight. Exhausted
+evening, leaving Magma and Shapes behind.
+
+<TrailPulse label="Mosquito Creek" mile={2221.9} walkedFrom={2185.2} />
+
+Just shy of 40 miles, I reached Mosquito Creek just before midnight. Exhausted
 and thankful that Mosquito Creek was shockingly bug free, I crossed over to the other side on the bridge and fell asleep
 to the distant screams of a mountain lion.
 
-Trout Lake was a short hike from Mosquito Creek. I booked a hotel for the evening and slept off the intense day I just
-had. I was awoken later by Shapes, who just made it into town and he joined me in the hotel, while I sucked down
+<TrailPulse label="Trout Lake access" mile={2232} walkedFrom={2221.9} />
+
+Trout Lake was a short hike from Mosquito Creek.
+
+<TrailPulse label="Trout Lake" />
+
+I booked a hotel for the evening and slept off the intense day I just had. I was awoken later by Shapes, who just made it into town and he joined me in the hotel, while I sucked down
 huckleberry shakes.
 
 We found Magma in Trout Lake the next morning, having just made it in. As I had already been in town a full day, I got a
 hitch back to the trail ahead of them and climbed around the base of Mt Adams. The water here also became challenging.
 Despite plenty of glacier flow, much of this was contaminated by fine granite particles, which made the water awful for
 our filters and for our stomachs.
+
+<TrailPulse label="Cispus Pass" mile={2274.9} walkedFrom={2232} />
 
 I pushed up towards Knife's Edge, one of the more treacherous points on trail. Fully intending to tackle it that day, I
 hiked hard, only to find the most perfect campsite just under Cispus Pass in the early afternoon. I knew I made the
@@ -92,6 +119,8 @@ last few days, I finally took my first Ibuprofen on the entire trail.
 After a quick side trip to Old Snowy Mountain, Shapes and Magma caught up to me and we hiked together once again.
 Eventually, however, Shapes wanted to head on to White Pass, whereas Magma and I needed a nap. Upon waking up, I was
 feeling ill, but assured Magma I was fine, and she hiked on ahead.
+
+<TrailPulse label="White Pass" mile={2298.1} walkedFrom={2274.9} />
 
 I slept that night on top of an incredibly windy ridge, with incredible views of Mt. Rainier. Waking up, however, I felt
 even worse, so I slowly made my way into White Pass, where hikers congregated at the gas station.
@@ -149,6 +178,8 @@ into Mt. Rainier National Park, with my stomach having mixed success. The mosqui
 bad as the Sierras, and we finally set up our tents. Despite not feeling well, I accepted Magma's birthday gift of a
 beer, and I did my best to drink it while lying down.
 
+<TrailPulse label="Chinook Pass" mile={2327} walkedFrom={2298.1} />
+
 Climbing up and over to Chinook Pass, I was exhausted from being unable to eat, yet nausea got worse with each step. I
 once again called Elleen, who was traveling from Portland to Chicago, and at Chinook Pass I said my goodbyes to Magma
 and Shapes.
@@ -170,8 +201,11 @@ in repossessing cars, though he was just there to take his mother to see the wil
 apologized for doing something so terrible to Elleen's beautiful RAV4.
 
 He pulled out a wrench and easily shattered one of her rear windows, and we reached in to free Bean. The man brought out
-Gorilla tape and skillfully patched together what was left of her rear window and we thanked him profusely. Elleen drove
-me, who had wanted to vomit this entire time, to the town of Yakima, where I could go to urgent care. I sent her some
+Gorilla tape and skillfully patched together what was left of her rear window and we thanked him profusely.
+
+<TrailPulse label="Off trail to Yakima" />
+
+Elleen drove me, who had wanted to vomit this entire time, to the town of Yakima, where I could go to urgent care. I sent her some
 money for her car window and thanked her for again saving me. I booked a hotel for a few days and booked a doctor's
 appointment.
 

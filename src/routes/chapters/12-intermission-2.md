@@ -1,7 +1,14 @@
 ---
 title: 'Intermission 2 - Yakima'
 part: 'cascades'
+trailMap: true
 ---
+
+<script lang="ts">
+import TrailPulse from '$lib/components/TrailPulse.svelte';
+</script>
+
+<TrailPulse label="Yakima" />
 
 In Yakima, I finally had a chance to get checked out and found I had mild stomach bleed. With a few more tests and
 probes, we eventually realized that the Ibuprofen I had been taking since Cispus Pass was causing issues for me. I've

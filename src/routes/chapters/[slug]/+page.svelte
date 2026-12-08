@@ -3,6 +3,7 @@
 	import type { PageData } from './$types';
 
 	export let data: PageData;
+	let story: HTMLElement;
 
 	const accents = {
 		desert: 'bg-desert-700 dark:bg-desert-300',
@@ -19,13 +20,20 @@
 	<title>Jeeves Hiked the PCT: {data.title}</title>
 </svelte:head>
 
-<article>
-	<header class="reading-measure pt-7 sm:pt-14">
-		<div class="mb-5 h-1 w-12 rounded-full {accent}" aria-hidden="true"></div>
-		<h1 class="story-title">{data.title}</h1>
-	</header>
-	<svelte:component this={data.content} />
-</article>
+<div class="relative">
+	{#if data.trailMap && story}
+		{#await import('$lib/components/TrailCompanion.svelte') then { default: TrailCompanion }}
+			<svelte:component this={TrailCompanion} {story} chapter={data.slug} />
+		{/await}
+	{/if}
+	<article bind:this={story}>
+		<header class="reading-measure pt-7 sm:pt-14">
+			<div class="mb-5 h-1 w-12 rounded-full {accent}" aria-hidden="true"></div>
+			<h1 class="story-title">{data.title}</h1>
+		</header>
+		<svelte:component this={data.content} />
+	</article>
+</div>
 
 {#if data.previousChapter || data.nextChapter}
 	<nav

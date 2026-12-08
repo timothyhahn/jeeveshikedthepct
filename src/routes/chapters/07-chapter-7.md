@@ -1,11 +1,15 @@
 ---
 title: 'Chapter 7: Vermillion Valley Resort to South Lake Tahoe'
 part: 'sierras'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Leaving Vermilion Valley Resort" />
 
 In order to catch up to my trail family, I would need to hike about 25 miles a day. Unfortunately, the Sierra Nevadas
 had some of the most elevation gain and loss on the entire trail, outside of parts of Washington. With that in mind, I
@@ -21,9 +25,14 @@ careful as I was now on my own. As I pushed myself hard to make up the miles to 
 ascents, I got a satellite message from my trail family that they weren't going to Yosemite and that I shouldn't ask
 why.
 
+<TrailPulse label="Silver Pass area" mile={886.1} walkedFrom={875.7} />
+
 As I was too proud to ask them to slow down for me, I said nothing about my plans to catch up to them and recalculated
-that I'd need to be pushing over 30 miles a day to catch them before Sonora Pass. I arrived at Purple Lake as the sun
-set, and Elleen and I caught up before exhaustion sent us to our tents.
+that I'd need to be pushing over 30 miles a day to catch them before Sonora Pass.
+
+<TrailPulse label="Purple Lake" mile={894.6} walkedFrom={886.1} />
+
+I arrived at Purple Lake as the sun set, and Elleen and I caught up before exhaustion sent us to our tents.
 
 ![](https://cdn.jeeveshikedthepct.com/images/e4b5503d-7f8a-4968-4aea-7e4f69d82900.jpeg)
 
@@ -37,9 +46,13 @@ set, and Elleen and I caught up before exhaustion sent us to our tents.
 
 ![](https://cdn.jeeveshikedthepct.com/images/9db27b5f-aaf8-49c6-082d-420cd7b13100.jpeg)
 
+<TrailPulse label="Red’s Meadow" mile={907.8} walkedFrom={894.6} />
+
 The next morning's sunrise found me racing down towards Red's Meadow, my knees pounding. Many hikers get off at Red's
 Meadow to resupply at the ski town of Mammoth, but as I had resupplied the day before at VVR, I packed out extra burgers
 and only gave myself an hour to catch my breath.
+
+<TrailPulse label="Devil’s Postpile" mile={909.7} walkedFrom={907.8} />
 
 I threaded my way through the crowds who were visiting Devil's Postpile, and the dusty trail clung to me, filling my
 nostrils. On the long climb up to Thousand Island Lake, I passed by Bandit and her group. I was also briefly joined by
@@ -51,15 +64,21 @@ Thousand Island Lake. In reply, she demanded if I had seen "them". I had no idea
 herself as Pitstop, looking for her fellow hikers Moo and Danger Noodle. They had planned to camp together just ahead,
 but the other two hadn't shown up.
 
+<TrailPulse label="Thousand Island Lake" mile={923.7} walkedFrom={909.7} />
+
 I had nothing to offer, so I continued my climb up the pass, exhausted beyond belief. As I climbed, I ate the food I had
 packed out. If anyone had seen me, it would have been an amusing sight - with me huffing and puffing while eating
 a burger. Instead, the darkness hid me well, and I didn't see any traces of other hikers until I made it to the border
 of legal dispersed camping at Thousand Island Lake. This was my first day hiking over 30 miles and setting up camp was a
 challenge because of exhaustion and wind.
 
+<TrailPulse label="Donohue Pass · Yosemite" mile={930.8} walkedFrom={923.7} />
+
 Island Pass flew by, as did the climb to Donohue. This marked the entry to Yosemite, as well as the beginning of the end
 of the Sierras. On top of Donohue, I ran into Wild Child, and we reminisced a bit before I continued my way down to
 Tuolumne Meadows, grateful for the gentle trail.
+
+<TrailPulse label="Tuolumne Meadows" mile={943.7} walkedFrom={930.8} />
 
 Past Tuolumne Meadows, I carefully ran across a busy road carrying 4th of July celebrators. As there was a camping ban
 around Tuolumne Meadows, I needed to push myself once again to make my miles. Just past the camping boundary I spotted a
@@ -78,6 +97,8 @@ The next day started optimistic, but reality caught up to me as a few climbs lat
 dramatically. I took one of the first breaks I took on this stretch of trail and a hiker I had briefly met back at
 Kennedy Meadows, Cooking Mama, caught up to me. We hung out for a bit before he raced ahead and I crawled my way up
 Benson Pass.
+
+<TrailPulse label="Benson Pass" mile={967.5} walkedFrom={943.7} />
 
 I saw almost no one for the rest of the day until I neared the top of the pass. A short distance from the top, a young
 woman caught up to me and, seeing me struggle, cheered me on. Once we reached the top, we found Cooking Mama, who
@@ -107,13 +128,19 @@ behind that the High Sierras. Looking forward, I could see the reddish mountains
 
 ![](https://cdn.jeeveshikedthepct.com/images/c78ec42c-8742-4b65-0955-72f9422cee00.jpeg)
 
+<TrailPulse label="Sonora Pass · Kennedy Meadows North access" mile={1018.1} walkedFrom={967.5} />
+
 The approach to Sonora was treacherous, covered by snow on slim ledges, but the thought of catching up to my trail
 family pushed me forward. At Sonora Pass, I was lucky enough to get a quick hitch to Kennedy Meadows North, where I was
 able to surprise Ant Man, Black Widow, Willow, and Giggles. I was also able to grab dinner with Floss before I found out
 that my group was already planning to leave on an earlier shuttle back and I'd need to catch up again.
 
+<TrailPulse label="Kennedy Meadows North" />
+
 While I waited at Kennedy Meadows North to shuttle back to trail, Cooking Mama and Magma showed up. Once again, they
 asked if I'd join them, but I decided that I'd keep pushing forward, catching the group again at South Lake Tahoe.
+
+<TrailPulse label="Back at Sonora Pass" mile={1018.1} jump />
 
 Despite my best efforts, Cooking Mama and Magma caught up to me again at the saddle between Stanislaus and
 Humboldt-Toiyabe National Forests. Northern California welcomed us with the heavy smell of wildfire smoke, which made
@@ -126,6 +153,8 @@ Again, I knew I could have asked for them to wait for me, but my pride pushed me
 challenge", one that I kept failing. Instead, I ended up hanging out more with Cooking Mama and Magma, whose incredible
 hiking speed always had them passing me each day and setting up camp well before I was done for the day.
 
+<TrailPulse label="Meiss Trailhead area" mile={1078} walkedFrom={1018.1} />
+
 Despite basically running out of food, I was also thankfully able to meet two day hikers on the other side of Carson
 Pass, who gave me trail mix and granola bars. This would be enough to get me to Highway 50 and a hitch to South Lake
 Tahoe.
@@ -134,8 +163,12 @@ The trail again became swarmed by mosquitoes as I joined the Tahoe Rim Trail alo
 through, driven mad with itchiness and smoke inhalation. As wildfires had intensified, many hikers I met in this section
 announced their intentions to quit once they reached South Lake Tahoe.
 
+<TrailPulse label="Echo Summit · South Lake Tahoe access" mile={1091.9} walkedFrom={1078} />
+
 Eventually, however, I made it to Highway 50, and a minivan dropped me off at the hostel my trail family was staying at.
 The reunion was joyous, but brief, as we swapped plans and realized we'd be splitting up once again.
+
+<TrailPulse label="South Lake Tahoe" />
 
 ![](https://cdn.jeeveshikedthepct.com/images/e89b8e62-be3f-4f45-f4c6-9c6532422b00.jpeg)
 

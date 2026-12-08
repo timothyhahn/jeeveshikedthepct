@@ -1,15 +1,21 @@
 ---
 title: 'Chapter 3: Wrightwood to Tehachapi'
 part: 'desert'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Wrightwood access" mile={363.4} walkedFrom={341.8} />
 
 Our group decided to try hitchhiking from the road crossing a bit further down the trail instead of taking the typical
 path into Wrightwood, which involves a steep descent of two miles. While I planned not to spend the night there, I did
 need some resupplies. We were picked up by a K-Drama obsessed local named Maria, who insisted on calling me "Oppa".
+
+<TrailPulse label="Wrightwood" />
 
 Once we reached Wrightwood, I somewhat regretted my choice not to stay, as the town was incredibly welcoming to hikers
 and the restaurants were top-notch. I visited the rental my group chose and quickly showered and did laundry while
@@ -20,6 +26,8 @@ After my chores, I called Maria, who gave me a ride back out to the trail, and I
 Baden Powell. This is normally a fairly strenuous climb, but as I was beginning around 7 PM, I was able to make it just
 shy of the top without too much issue. I set up my sleeping pad in a secluded snow drift - a major shift from the desert
 I had been sleeping in just until now.
+
+<TrailPulse label="Mount Baden-Powell" mile={377.9} walkedFrom={363.4} />
 
 The rest of Mt. Baden Powell was easy in the morning, only punctuated by accidentally dropping my camera off the side of
 the peak, forcing me to carefully climb down about 75 feet to retrieve it. Miraculously, the camera and lens were still
@@ -48,14 +56,22 @@ find one of my favorite campsites of the desert, hidden well off trail and comma
 below.
 
 Similar to the fire station, the next day brought me to a ranger station where I could refill my water and I met Yeezus,
-who was struggling hard with his ankles. Refusing to rest, we pushed on together to Acton's KOA, a major shock to the
-senses as RVs, campers, and screaming children surrounded us. I ordered some delivery with Yeezus to the KOA's office,
+who was struggling hard with his ankles.
+
+<TrailPulse label="Acton" mile={444.3} walkedFrom={377.9} />
+
+Refusing to rest, we pushed on together to Acton's KOA, a major shock to the senses as RVs, campers, and screaming
+children surrounded us. I ordered some delivery with Yeezus to the KOA's office,
 where we were allowed to rest and charge our batteries. The scene wasn't quite right for me, however, so I packed up as
 the sun set and met Foxy and Trippy, a married couple, as well as their friend Divebomb on my way out.
 
 That evening I camped several miles past Acton in the canyon that led to Vasquez Rocks, but was unfortunately joined by
-a distant truck blaring music. Just past Vasquez, I reached the tiny town of Agua Dulce, where Yeezus and his friend
-Ricochet caught up to me and we ate a massive breakfast together.
+a distant truck blaring music.
+
+<TrailPulse label="Agua Dulce" mile={454.5} walkedFrom={444.3} />
+
+Just past Vasquez, I reached the tiny town of Agua Dulce, where Yeezus and his friend Ricochet caught up to me and we
+ate a massive breakfast together.
 
 On my way out of town, a woman stopped me and asked if I'd like popsicles or cupcakes in a few hours. I wasn't exactly
 sure what this meant, but I answered honestly. The next 20 miles were brutally dry, but about halfway through, the trail
@@ -86,6 +102,8 @@ earlier that day. Yeezus and Ricochet were delighted by this gift and camped the
 
 ![](https://cdn.jeeveshikedthepct.com/images/8bf8ba12-5908-4346-e38f-686df845c700.jpeg)
 
+<TrailPulse label="Lake Hughes Road" mile={485.8} walkedFrom={454.5} />
+
 Once again, the trail took me by another fire station, where some hikers travel into Green Valley. I had no real reason
 to stop, so I kept hiking. By 2 PM I was nearly 17 miles in and stopped at a road leading into Lake Hughes, debating
 what to do next. While I had the energy for more miles, I was feeling the solitude, as I hadn't seen too many other
@@ -113,7 +131,11 @@ enjoyed our reunion.
 ![These are majestic and horrifyingly disgusting creatures](https://cdn.jeeveshikedthepct.com/images/455e2ce3-eea0-4bd5-d296-fa53a78a6300.jpeg)
 
 Past the ostrich farm we reached our 500th mile on trail, deep into a depressing burn, and hiked hard for the next two
-days to Hikertown. Hikertown marked the transition area between the Sonoran and Mojave desert, and before us lay an
+days to Hikertown.
+
+<TrailPulse label="Hikertown" mile={517.6} walkedFrom={485.8} />
+
+Hikertown marked the transition area between the Sonoran and Mojave desert, and before us lay an
 empty expanse of almost nothing, as we would hike by the LA aqueduct, with no water available to us for almost 30 miles.
 
 ![Walking behind Cool Rocks](https://cdn.jeeveshikedthepct.com/images/d712b3ca-e337-47d1-eaa1-de133dcc7800.jpeg)
@@ -159,6 +181,8 @@ afterward, we crashed into some rattlesnake-infested bushes.
 The next two days led us through some of the windiest parts of the trail, constantly fighting to stand up straight. I
 had also developed some painful blisters and the final descent into the road where I'd hitch into Tehachapi found me
 slowed to a gentle crawl. Eventually, somehow, I made it to the road crossing and limped into the town of Tehachapi.
+
+<TrailPulse label="Tehachapi access" mile={566.4} walkedFrom={517.6} />
 
 ![](https://cdn.jeeveshikedthepct.com/images/c81efeaf-e151-450a-cfba-778f10b2b200.jpeg)
 

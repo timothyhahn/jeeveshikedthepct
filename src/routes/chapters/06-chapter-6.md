@@ -1,20 +1,31 @@
 ---
 title: 'Chapter 6: Bishop to Vermillion Valley Resort'
 part: 'sierras'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
 
+<TrailPulse label="Returning from Bishop" />
+
 Getting a hitch back to trail was a challenge once we got back to Independence, which made me all the more glad I had
-provided so many rides of my own while I was resting in Bishop. On our way over Kearsarge Pass and back to the PCT, we
-ran into quite a few hikers who had struggled through the snow, hail, and lightning over the past few days. All of which
-I was happy to have avoided.
+provided so many rides of my own while I was resting in Bishop.
+
+<TrailPulse label="Back at the Kearsarge cutoff" mile={788.6} jump />
+
+On our way over Kearsarge Pass and back to the PCT, we ran into quite a few hikers who had struggled through the snow,
+hail, and lightning over the past few days. All of which I was happy to have avoided.
+
+<TrailPulse label="Glen Pass" mile={792.3} walkedFrom={788.6} />
 
 To avoid a slight chance of bad weather of our own, however, we hurried over Glen Pass and as we neared the top, the sky
 turned from pleasant to warning of an imminent storm. Below us lay the gorgeous Rae Lakes, but we barely noticed them as
 thunder started to roar in the distance and hail began.
+
+<TrailPulse label="Rae Lakes" mile={794.2} walkedFrom={792.3} />
 
 We ran from tree to tree, trying to get out of the hail, until the thunder became perilously close. At that point, the
 safest point was to get lower to Middle Rae Lakes, and we ran, hearts pounding, to get to safety as lightning struck
@@ -52,15 +63,21 @@ Rocks and I hunkered down for the evening and decided to make up the miles over 
 
 ![Water crossings](https://cdn.jeeveshikedthepct.com/images/4a058477-4a7f-4447-4ca7-571752656800.jpeg)
 
+<TrailPulse label="Pinchot Pass" mile={808.4} walkedFrom={794.2} />
+
 We cleared Pinchot early the next morning and met Aquawoman. Tackling the pass early also meant we could press on
 towards Mather Pass. Before too long, Cool Rocks and I found ourselves caught up to a crowd climbing Mather. Mather was
 the first patch of snow I had encountered in a long time, but it didn't seem bad enough for me to put on my microspikes.
 Instead, I dodged the snow by jumping from boulder to boulder, only to have one slide out from under me.
 
+<TrailPulse label="Mather Pass" mile={818} walkedFrom={808.4} />
+
 In order to avoid slipping down the side of the pass, I slammed myself down, landing hard on my knees, scrambling, and
 landing hard on my knees again. Instantly, the world grew dark and my head felt as though it were on fire. I lay down,
 with my head firmly stuck in the snow to cool off, and Cool Rocks made sure I was okay. Eventually, the adrenaline wore
 off and when I finally made it off the side of Mather Pass, fatigue hit me like a freight train.
+
+<TrailPulse label="Palisade Lakes" mile={821.7} walkedFrom={818} />
 
 I was able to stumble to Lower Palisades Lake, where everyone checked on me again. I insisted I was fine, and napped
 while the others fished nearby. When I awoke, it was dinner time, and we all set up camp at the lake, with thankfully
@@ -98,6 +115,8 @@ Snow completely covered the final mile to the top, making it hard to find the tr
 snow to nearly fall into the icy river below. Thankfully, another group of hikers, including one named Bandit, was always
 around me, so I felt relatively safe, if deeply fatigued.
 
+<TrailPulse label="Muir Pass · Muir Hut" mile={838.7} walkedFrom={821.7} />
+
 On top of Muir Pass, I crawled into one of the few huts on the entire trail, and we all caught our breaths after an
 incredibly tiring day.
 
@@ -115,9 +134,13 @@ incredibly tiring day.
 
 ![Climb up to Muir Pass](https://cdn.jeeveshikedthepct.com/images/476227f4-5185-4005-6884-0440552baa00.jpeg)
 
+<TrailPulse label="Evolution Creek crossing" mile={852.1} walkedFrom={838.7} />
+
 The next day we walked through the Evolution Basin and wanted to take our time, but instead suffered through intense
 mosquitoes. We were joined by Guppy, who borrowed some of my bug spray. Shortly after, we also had our only real water
 crossing of the Sierra Nevadas this year.
+
+<TrailPulse label="Piute Pass junction" mile={857.1} walkedFrom={852.1} />
 
 Near the border between Kings Canyon and Sierra National Forest, I was waiting for Cool Rocks and hung out with
 Clementine and Abby - two hikers who I had seen a few times but hadn't gotten to know yet. Before leaving, they let me
@@ -137,6 +160,8 @@ shell-shocked look on her face, she asked us simply, “What the fuck was that?�
 
 ![Looking down from Selden Pass](https://cdn.jeeveshikedthepct.com/images/bb5b6ce7-a486-4661-8dfd-9eebec4da200.jpeg)
 
+<TrailPulse label="Selden Pass" mile={866.8} walkedFrom={857.1} />
+
 The next day was the evening before Cool Rocks' birthday, so we took a dip in Heart Lake just below Selden Pass. Back at
 the top of the pass, we met Fish and Brumby. The pair chose to try to make it to the shuttle to Vermillion Valley
 Resort, which left at 5 PM. Cool Rocks and I were in.
@@ -144,6 +169,8 @@ Resort, which left at 5 PM. Cool Rocks and I were in.
 Looking at my maps, we found a shortcut to Bear Creek Trailhead, where we could catch the shuttle. It was separate
 from the Bear Ridge Trail that most people took to VVR. Determined, we pushed hard that day and kept a solid 4.5 mph
 pace, despite a fair amount of elevation gain and loss.
+
+<TrailPulse label="Bear Ridge Trail · VVR exit" mile={875.7} walkedFrom={866.8} />
 
 After taking no breaks for almost 8 miles, we reached a junction between Bear Creek Trailhead and Bear Ridge Trailhead.
 Because we believed Bear Creek Trailhead to be a valid alternate pickup spot, we took the shorter route to Bear Creek
@@ -154,6 +181,8 @@ As our hearts sank, however, a high-clearance vehicle made its way to us and a g
 and hike the next morning let us know we were really looking for Bear Creek Cutoff Trailhead. With us looking pathetic,
 the driver, Gary, gave us a ride over the steep technical road. We found out he was an environmental scientist whose
 wife had just passed and had come out here to remember her.
+
+<TrailPulse label="Off trail to Vermilion Valley Resort" />
 
 After a bumpy drive, we reached a dirt road where Gary flagged down a line of horses and mules. A pickup following the
 line allowed us to ride in the back, as the driver, Zosha, was on the way to VVR. At VVR, we reunited with Guppy,

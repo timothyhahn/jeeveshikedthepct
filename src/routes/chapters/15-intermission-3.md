@@ -1,7 +1,14 @@
 ---
 title: 'Intermission 3 - Seattle, Ashland, and Mt Shasta'
 part: 'end'
+trailMap: true
 ---
+
+<script lang="ts">
+import TrailPulse from '$lib/components/TrailPulse.svelte';
+</script>
+
+<TrailPulse label="Seattle" />
 
 When we reached Seattle, we helped the hikers who rode in with us find accommodations. I had booked a hotel near the
 airport, so Shapes insisted on driving me personally from his home in Marysville. We picked up some food on the way back
@@ -14,6 +21,8 @@ also met up with another coworker who had just started on my team who lived in t
 Surprisingly, all of Northern California and most of Oregon had reopened. With this in mind, I originally planned to fly
 to Redding or take the train back to Dunsmuir/Mt. Shasta. Checking on a whim, however, I noticed that a rental car from
 Seattle to Redding was just a few dollars a day. I rented the car and first drove down to Ashland.
+
+<TrailPulse label="Driving back to Mount Shasta" />
 
 I would return to Ashland before too long via the trail, but this time was just to plan for my final leg of the journey
 and to spend the night before continuing back to Northern California. After dropping off my car in Redding, I got a ride

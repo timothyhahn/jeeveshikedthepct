@@ -1,15 +1,24 @@
 ---
 title: 'Chapter 14 - Ashland to Timberline Lodge'
 part: 'end'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
 
-I returned to the highway where I had ridden into town just as a storm started. Despite the dismal weather, I still ran
-into several dayhikers enjoying a trip to Pilot Rock. I needed to press on, however, as Hyatt Lake Resort, where I had
+<TrailPulse label="Back on trail outside Ashland" mile={1720.2} jump />
+
+I returned to the highway where I had ridden into town just as a storm started.
+
+<TrailPulse label="Pilot Rock" mile={1725.9} walkedFrom={1720.2} />
+
+Despite the dismal weather, I still ran into several dayhikers enjoying a trip to Pilot Rock. I needed to press on, however, as Hyatt Lake Resort, where I had
 sent one of my resupply boxes, was over 20 miles away and closed at 8 PM.
+
+<TrailPulse label="Hyatt Lake Resort" mile={1744.2} walkedFrom={1725.9} />
 
 Pushing myself through a terrifying storm, as well as through fields that created micro-tears on my hands and legs, I
 made it to Hyatt Lake by 6:30, ecstatic to have made it in time. I ran into Sensei and Fluffy, who let me know the
@@ -45,6 +54,8 @@ were short, but sweet.
 
 ![Barad-dûr, just casually hanging out in Oregon](https://cdn.jeeveshikedthepct.com/images/659d4591-257a-4e1b-dc52-3072e7f6f000.jpeg)
 
+<TrailPulse label="South Brown Mountain Shelter" mile={1764.8} walkedFrom={1744.2} />
+
 As the rain let up, I reached the South Brown Mountain shelter. Inside, however, quite a few hikers had already claimed
 most spots. The weather was improving, so I decided to set up my tent outside and made use of the fantastic water spigot
 in the shelter.
@@ -58,9 +69,15 @@ holding a bag full of water. The batteries I used to charge my phone and camera 
 despair was palpable.
 
 Shortly after leaving the shelter, the trail turned into the infamously painful lava rocks of central Oregon. I barely
-noticed, however, as I needed to figure out how to replace my battery banks. 10 miles later, I crossed Highway 140,
+noticed, however, as I needed to figure out how to replace my battery banks.
+
+<TrailPulse label="Highway 140" mile={1774.9} walkedFrom={1764.8} />
+
+10 miles later, I crossed Highway 140,
 which hikers normally ignored, as it was a long drive to Medford to the west and Klamath Falls to the east. There also
 was a resort nearby that hikers normally resupplied at, but it was closed at this point in the season.
+
+<TrailPulse label="Off trail to Medford" />
 
 Expecting nothing, I stuck out my thumb on the westbound side of the highway, doing my best to show how pathetic and
 soaked I was. Before too long, a woman picked me up on the condition that I'd monitor her puppies in the back seat. She
@@ -70,6 +87,8 @@ expensive Lyft ride back to trail.
 ![Getting a hitch with some adorable pups](https://cdn.jeeveshikedthepct.com/images/3b2cd2ff-1aff-4c7a-7f82-3b759531ad00.jpeg)
 
 ![](https://cdn.jeeveshikedthepct.com/images/03e82a6f-3b55-4ae0-7294-2233e7c87b00.jpeg)
+
+<TrailPulse label="Back at Highway 140" mile={1774.9} jump />
 
 The climb up towards Mt. McLoughlin was enjoyable until the sky grew dark as I left tree cover. Extremely close
 lightning strikes sent me back down to the tree line. My map showed that the next few miles were at higher elevation, so
@@ -94,6 +113,8 @@ Morning came as a cold shock and I hiked through the lonely burn, towards Crater
 to my resupply at Crater Lake National Park before it closed, so I did my best to ignore my fatigue and the cold and
 hiked as fast as my body would allow me.
 
+<TrailPulse label="Crater Lake" mile={1822.4} walkedFrom={1774.9} />
+
 On the way, I ran into Moo coming southbound and we caught up briefly, before I let her know I needed to make it to
 Crater Lake and she ushered me on. I walked through more burns, until I reached the roads that would lead me to Mazama
 Village, where my resupply package was.
@@ -111,6 +132,8 @@ likely made these otherwise miserable sections much more bearable.
 
 ![Wizard Island](https://cdn.jeeveshikedthepct.com/images/892c1b24-d21e-4db3-c01f-bc4103928e00.jpeg)
 
+<TrailPulse label="Thielsen Creek" mile={1857.6} walkedFrom={1822.4} />
+
 Before the day was over, I ran into Yeezus going southbound, and we traded advice on the next sections. Soon after, I
 crept down to Thielson Creek and watched the stars under a frozen night. The next morning, I crossed paths with Lefty,
 who updated me on some of what my trail family had gotten up to since we were all separated by the wildfires.
@@ -119,14 +142,23 @@ who updated me on some of what my trail family had gotten up to since we were al
 
 ![](https://cdn.jeeveshikedthepct.com/images/cfc8f6e0-d4a5-460a-6c8b-f89292a6a100.jpeg)
 
+<TrailPulse label="Elk Lake Resort" mile={1954.1} walkedFrom={1857.6} />
+
 I had gotten new shoes at Crater Lake, and the new shoes were unfortunately causing major blisters. As I was so close to
 the end, however, I ignored the pain and two days later I made it to Willamette Pass where Little Hamster, who had
 just moved to Portland, was waiting for me.
 
+<TrailPulse label="Sisters" />
+
 The next section was now closed by a new fire, so she drove me to Sisters, where I picked up my resupply and I returned
-to the trail at Santiam Pass. This technically skipped some open sections of trail between Devil's Lake Trailhead and
-Santiam, but as I had hiked through the Three Sisters Wilderness many times before, I wasn't too concerned with missing
-these miles.
+to the trail at Santiam Pass.
+
+<TrailPulse label="Highway 242 · back from Sisters" mile={1985.3} jump />
+
+This technically skipped some open sections of trail between Devil's Lake Trailhead and Santiam, but as I had hiked
+through the Three Sisters Wilderness many times before, I wasn't too concerned with missing these miles.
+
+<TrailPulse label="Santiam Pass" mile={2002.4} walkedFrom={1985.3} />
 
 ![](https://cdn.jeeveshikedthepct.com/images/a61bb337-acab-4965-c16a-140afc875600.jpeg)
 
@@ -161,15 +193,28 @@ hoping for the slightest sound to prevent me from going crazy, but there was onl
 
 ![](https://cdn.jeeveshikedthepct.com/images/fb68ceac-e778-4c97-434c-77fab49c4a00.jpeg)
 
-Past Ollalie, which was closing for the season, my feet went from excruciating pain to something even beyond that. There
-was no way to prevent blisters and the constant downpour made me concerned about trench foot. I reached Highway 35 in
-the dark, rain still pouring. I was only five miles away from Timberline Lodge, but as a car passed by, I stuck out my
-thumb, not expecting much.
+<TrailPulse label="Olallie" mile={2048.7} walkedFrom={2002.4} />
+
+Past Ollalie, which was closing for the season, my feet went from excruciating pain to something even beyond that.
+
+<TrailPulse label="Warm Springs" mile={2075} walkedFrom={2048.7} />
+
+There was no way to prevent blisters and the constant downpour made me concerned about trench foot.
+
+<TrailPulse label="Timothy Lake" mile={2081.2} walkedFrom={2075} />
+
+I reached Highway 35 in the dark, rain still pouring.
+
+<TrailPulse label="Government Camp access · Highway 35" mile={2094.9} walkedFrom={2081.2} />
+
+I was only five miles away from Timberline Lodge, but as a car passed by, I stuck out my thumb, not expecting much.
 
 Instead, the car screeched to a halt, and the driver ushered me in. He took me about six miles down the road to
 Government Camp, where I thanked him for picking me up and I booked a hotel room to dry off. While this stay was
 extremely unnecessary, allowing my feet to get some rest made a world of difference and the next day I walked the road
 from Government Camp up the hill to Timberline Lodge.
+
+<TrailPulse label="Timberline Lodge · finish" mile={2100} walkedFrom={2094.9} />
 
 At Timberline Lodge, I walked up to the sign I had skipped up to several weeks prior and gently rested my hand on it.
 With this, I had finished up every mile on the PCT that wasn't closed and I walked into the Timberline Lodge buffet to

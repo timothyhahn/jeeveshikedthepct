@@ -1,11 +1,15 @@
 ---
 title: 'Chapter 2: Idyllwild to Wrightwood'
 part: 'desert'
+trailMap: true
 ---
 
 <script lang="ts">
 import Images from '$lib/components/Images.svelte';
+import TrailPulse from '$lib/components/TrailPulse.svelte';
 </script>
+
+<TrailPulse label="Idyllwild" />
 
 Idyllwild gave us our first zero, a day hiking zero miles, where we met the mayor - a gorgeous dog named Max. He has
 unfortunately since passed; may he rest in peace.
@@ -15,9 +19,13 @@ came back to drive us about an hour out of his way back to the trailhead we got 
 
 ![Ant Man, AKA, Mayor Max, Willow, Giggles, Little Hamster, Jeeves, and Black Widow](https://cdn.jeeveshikedthepct.com/images/156282a0-ccd7-4625-323a-737d33d89800.jpeg)
 
+<TrailPulse label="Back at Paradise Valley Cafe" mile={151.8} jump />
+
 We climbed up towards the peak of San Jacinto as blowdowns hindered our every movement. Water, which was already tough
 to come by in the desert, had the unfortunate property of being near the bottom of the mountain. This meant that each
 time we needed to resupply on water, we scrambled down steep side trails to reach it, causing an onerous return trip.
+
+<TrailPulse label="San Jacinto Peak" mile={181.2} walkedFrom={151.8} />
 
 This Sisyphean task took us to the top of San Jacinto, where we met some tourists from Palm Springs who rode the tram
 up. On the other side, the rapid descent back to the desert floor punished my knees, but we also received incredible
@@ -42,6 +50,8 @@ food and drinks from a large Filipino family who was camping near the trail.
 ![Giggles through the trees](https://cdn.jeeveshikedthepct.com/images/62d7a880-1c11-463d-f595-dc784fbe9100.jpeg)
 
 ![A magical Filipino family who gave us all the food and drinks we could take](https://cdn.jeeveshikedthepct.com/images/fde7e2df-ac18-4de7-3eec-b64bd4b26400.jpeg)
+
+<TrailPulse label="Cabazon · I-10 underpass" mile={209.5} walkedFrom={181.2} />
 
 The hike from the base of San Jacinto to the I-10 underpass was short, but brutal, with incessant heat and unending
 winds sapping our strength as we slogged through sand. Once we reached the underpass, we stretched out and slept
@@ -100,6 +110,8 @@ mentioned our encounter and that I was about to catch up.
 
 ![Looking over Death Valley to the north.](https://cdn.jeeveshikedthepct.com/images/774b153d-6d85-4e3b-5b0c-41e32fb35e00.jpeg)
 
+<TrailPulse label="Big Bear access" mile={266.1} walkedFrom={209.5} />
+
 Right before Big Bear, we received some wonderful trail magic, as well as an easy ride into town. Once at Big Bear Lake,
 I accepted Elleen's offer to bring me a stove and food that I could more reliably stomach, as my inability to eat was
 still causing me major stomach pains and fatigue.
@@ -125,6 +137,8 @@ Bernardino National Forest. Our first night out had us camping with a clear view
 
 The trail followed Holcomb and Deep Creeks, giving us our first taste of truly reliable water. This was very much a
 luxury I did not take for granted. We crossed many high clearance dirt roads that were unfortunately packed with trash.
+
+<TrailPulse label="Deep Creek Hot Springs" mile={307.9} walkedFrom={266.1} />
 
 This trend continued with an early wake up to reach Deep Creek hot springs, which was right on the trail, but
 unfortunately had quite a few illegal campsites and trash strewn everywhere. We did our best to enjoy it and some
@@ -158,6 +172,8 @@ before the camping ban boundary.
 ![](https://cdn.jeeveshikedthepct.com/images/215922ac-a8ac-4216-6247-0e80bffe3600.jpeg)
 
 ![](https://cdn.jeeveshikedthepct.com/images/8c727a42-9503-4207-e13c-da9b3c8ea200.jpeg)
+
+<TrailPulse label="Cajon Pass · I-15 crossing" mile={341.8} walkedFrom={307.9} />
 
 After Silverwood Lake, our next goal was the hilly Cajon Pass, where you descend from the desert hills to cross I-15. At
 Cajon Pass, we had our fill at the under renovation McDonald's and spent the night at the local inn before we made the
