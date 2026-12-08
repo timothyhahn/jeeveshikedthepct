@@ -138,7 +138,7 @@ almost right away, but I needed some time to recuperate. I also wanted to take t
 which aligned more closely with Cool Rocks' goals. Finally, Cool Rocks had been hiking alone for most of the early
 Sierras and with her birthday coming up, I wanted to be there to celebrate with her.
 
-I gave Gibb a haircut, dropped off my trail family off at the trailhead the day before I intended to leave, and hung out
+I gave Gibb a haircut, dropped my trail family off at the trailhead the day before I intended to leave, and hung out
 with Cool Rocks as we watched a storm roll in over the Sierras.
 
 ![Bishop is just on the other side](https://cdn.jeeveshikedthepct.com/images/df5c6278-81ef-41ae-ed4d-795294c1f400.jpeg)

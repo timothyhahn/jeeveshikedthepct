@@ -58,7 +58,7 @@ could think to do, apart from boiling our water.
 ![Setting up camp at a water cache](https://cdn.jeeveshikedthepct.com/images/7302bb4f-f84c-4f58-0424-efdfb4a03d00.jpeg)
 
 As our morale dropped a few miles before Walker Pass, the only major road crossing in this section, I hiked ahead of the
-group and get a hitch into Inyokern. The campground at Walker Pass was bleak, so I went to the gas station/grocery store
+group and got a hitch into Inyokern. The campground at Walker Pass was bleak, so I went to the gas station/grocery store
 in town and filled a shopping cart with fresh water, beverages, and ice cream as a morale boost for not just my trail
 family, but also for some of the other hikers I had been around.
 
@@ -110,7 +110,7 @@ Our final night in the desert, we camped about 10 miles away from Kennedy Meadow
 brutal landscape, we all soaked in the last hours of our time in the desert section of the PCT.
 
 As the trail briefly turned into roads leading to Kennedy Meadows, I teared up, incredibly proud of myself and knowing
-that if I could make it here, that I could finish the entire thing.
+that if I could make it here, I could finish the entire thing.
 
 A surprise reunion with the Filipino family that we had met after San Jacinto amplified these emotions, who met us with
 cooked food and treats, which we gratefully accepted.

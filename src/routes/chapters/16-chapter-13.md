@@ -10,7 +10,7 @@ import Images from '$lib/components/Images.svelte';
 I attempted to take a bus back from Mt Shasta to the trailhead instead of a hitch. This ended with me walking along the
 shoulder of the busy-ish I-5, hoping I didn't join the roadkill or get pulled over by a cop.
 
-Making it back to Soda Springs Road, I looked at where I had left Northern California, in what felt like a lifetime ago.
+Making it back to Soda Springs Road, I looked at where I had left Northern California what felt like a lifetime ago.
 Then, I turned back north, climbing into Castle Crags. The smoke was much better than yesterday, and I felt as though I
 could at least hike without coughing.
 
@@ -90,7 +90,7 @@ called Jerry.
 
 About half an hour later, Jerry arrived at the trailhead with a fuel canister, ice cold sodas, and a few candy bars. I
 gratefully accepted his gift, though I gave the sodas to the parched Janika, and we drove into the town of Etna. Here, I
-learned that there was a supposedly a new fire north of Seiad Valley, my next destination. Expecting this to close off
+learned that there was supposedly a new fire north of Seiad Valley, my next destination. Expecting this to close off
 the last bit of Northern California and with the fires still raging in Oregon, I figured that this would be the end. I
 was so sure this was the end that I announced to some friends that I was done with the PCT.
 
@@ -138,7 +138,7 @@ ill, was much more welcoming, and we hung out at the picnic tables until the wor
 
 The ridge climb out of Seiad Valley was a challenge, but before too long, we found a large flat area above a spring and
 spread out our camping gear for the evening. Late in the evening, some southbound hikers joined us and we congratulated
-them on making to California, and they congratulated us on almost finishing.
+them on making it to California, and they congratulated us on almost finishing.
 
 I got stung several more times on my last day in California, which left me semi-delirious. This surreal feeling was only
 heightened when I suddenly heard bells all around me, with no apparent source in sight. Eventually, I realized the trail
@@ -146,7 +146,7 @@ went through a cow field, and the creepy bell noises were actually from cowbells
 
 As I made the ultimate last climb out of California to the Oregon border, I found Janika sitting at the sign. We sat in
 relative silence for a prolonged time until Unfiltered and Stellar Jay joined us. After reflecting for just a bit more,
-we raced out of California and the trail eventually took us to Highway 99, where we rode into Ashland
+we raced out of California and the trail eventually took us to Highway 99, where we rode into Ashland.
 
 ![Seiad Valley](https://cdn.jeeveshikedthepct.com/images/0fa0fec7-0695-4451-3caa-9d2a450a2800.jpeg)
 

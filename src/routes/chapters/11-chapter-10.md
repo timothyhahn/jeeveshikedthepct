@@ -64,7 +64,7 @@ us camping most nights together and getting chances to eat meals together.
 When we got to Panther Creek Campground, there were designated PCT hiker campsites that were free, but as the campsite
 was overflowing, I paid the hosts for extra campsites that were empty that evening and told them to direct other PCT
 hikers to any of the now reserved sites. Despite this extra capacity, Magma, Shapes, and I stuck to cowboy camping next
-to each other, as we only relieved the crowding a slightly.
+to each other, as we only relieved the crowding slightly.
 
 Early the next morning, I ran into Yeezus and we hugged after not seeing each other for almost a thousand miles at this
 point. This was also my 100th day on trail, so I decided to see how hard I could push myself. Additionally, the
@@ -91,7 +91,7 @@ last few days, I finally took my first Ibuprofen on the entire trail.
 
 After a quick side trip to Old Snowy Mountain, Shapes and Magma caught up to me and we hiked together once again.
 Eventually, however, Shapes wanted to head on to White Pass, whereas Magma and I needed a nap. Upon waking up, I was
-feeling ill, but assured Magma was fine, and she hiked on ahead.
+feeling ill, but assured Magma I was fine, and she hiked on ahead.
 
 I slept that night on top of an incredibly windy ridge, with incredible views of Mt. Rainier. Waking up, however, I felt
 even worse, so I slowly made my way into White Pass, where hikers congregated at the gas station.
@@ -159,7 +159,7 @@ looked over at me, confused.
 
 Eventually, we realized her dog had somehow manually locked her fairly new RAV4 from the inside. Her keys were
 unfortunately inside, and the day was growing warm. We ended up calling every authority and ranger we could, but after a
-few hours no one had showed up.
+few hours no one had shown up.
 
 We then attempted to break into her car window, startling the surrounding tourists until they realized what was going on
 and they also promised to go get help.

@@ -52,7 +52,7 @@ herself as Pitstop, looking for her fellow hikers Moo and Danger Noodle. They ha
 but the other two hadn't shown up.
 
 I had nothing to offer, so I continued my climb up the pass, exhausted beyond belief. As I climbed, I ate the food I had
-packed out. If anyone would have seen me, it would have been an amusing sight - with me huffing and puffing while eating
+packed out. If anyone had seen me, it would have been an amusing sight - with me huffing and puffing while eating
 a burger. Instead, the darkness hid me well, and I didn't see any traces of other hikers until I made it to the border
 of legal dispersed camping at Thousand Island Lake. This was my first day hiking over 30 miles and setting up camp was a
 challenge because of exhaustion and wind.
@@ -135,7 +135,7 @@ through, driven mad with itchiness and smoke inhalation. As wildfires had intens
 announced their intentions to quit once they reached South Lake Tahoe.
 
 Eventually, however, I made it to Highway 50, and a minivan dropped me off at the hostel my trail family was staying at.
-The reunion was joyous, but brief, as we swapped plans and realized we'd be splitting up once again..
+The reunion was joyous, but brief, as we swapped plans and realized we'd be splitting up once again.
 
 ![](https://cdn.jeeveshikedthepct.com/images/e89b8e62-be3f-4f45-f4c6-9c6532422b00.jpeg)
 

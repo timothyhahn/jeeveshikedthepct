@@ -50,7 +50,7 @@ some ski lifts.
 
 ![Ski lifts](https://cdn.jeeveshikedthepct.com/images/77ec8366-3acd-4bc9-9806-17d03ab66300.jpeg)
 
-The day after we reached the infamous Donner Pass, where hikers are offered a free 40oz from the ranch. The ranch also
+The next day, we reached the infamous Donner Pass, where hikers are offered a free 40oz from the ranch. The ranch also
 had a buddy board, where people could leave each other drinks. I left a few drinks for hikers I hadn't seen in a while
 that I knew were behind me. Giggles and I trudged through sewage filled tunnels underneath Highway 80, before climbing
 towards the Peter Grubb's hut. As we did not have a reservation, we quickly peeked inside before camping at the springs
@@ -89,7 +89,7 @@ By evening, the other three were well ahead of me, so I navigated by myself arou
 to the top of the hill. On the other side, as darkness settled, I heard a voice call my name out, and Giggles guided me
 to where we were camping for the evening.
 
-Much later in the evening, we were awoken by two headlamps, who then set up camp right in between myself and Butters.
+Much later in the evening, we were awoken by two headlamps, who then set up camp right in between me and Butters.
 They also prepared and ate dinner next to us, meaning we were kept up fairly late. This led to some trail drama between
 Butters and the two hikers, McMansion and Honeybee, that I'd hear about for months.
 

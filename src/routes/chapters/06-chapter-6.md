@@ -125,7 +125,7 @@ know to keep an eye out for Brumby, whom they missed.
 
 Cool Rocks and I tackled one last climb for the day and passed through a ferocious mosquito cloud as we did so. As we
 set up camp just past the mosquitoes, Bandit appeared from the trees where the mosquitoes were clustered. With a
-shell-shocked look on her face, she asked us simply, “what the fuck was that?”.
+shell-shocked look on her face, she asked us simply, “What the fuck was that?”
 
 ![Entering Evolution Basin](https://cdn.jeeveshikedthepct.com/images/e3fd7abe-4e99-406e-129f-660f5fc4e700.jpeg)
 
@@ -141,7 +141,7 @@ The next day was the evening before Cool Rocks' birthday, so we took a dip in He
 the top of the pass, we met Fish and Brumby. The pair chose to try to make it to the shuttle to Vermillion Valley
 Resort, which left at 5 PM. Cool Rocks and I were in.
 
-Looking at my maps, we found a shortcut that led Bear Creek Trailhead, where we could catch the shuttle and was separate
+Looking at my maps, we found a shortcut to Bear Creek Trailhead, where we could catch the shuttle. It was separate
 from the Bear Ridge Trail that most people took to VVR. Determined, we pushed hard that day and kept a solid 4.5 mph
 pace, despite a fair amount of elevation gain and loss.
 

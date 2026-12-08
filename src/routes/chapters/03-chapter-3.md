@@ -97,7 +97,7 @@ charge my devices and attempt to contact Dylan while the rest of my trail family
 evening. Eventually, I was able to make contact and let the rest of the group know he was safe.
 
 I also decided to rejoin them and the next morning found me waiting all day at the road to Lake Hughes. To pass the
-time, I walked the two miles into town, bought some treats and drinks, and then returned them to the trail. I made this
+time, I walked the two miles into town, bought some treats and drinks, and then returned to the trail with them. I made this
 trip a few times, until Floss came by and his parents drove up, intending to take him off trail for some family time,
 and they were able to bring back a much larger load of trail magic.
 

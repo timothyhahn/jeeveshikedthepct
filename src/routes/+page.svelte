@@ -18,8 +18,8 @@
 </div>
 
 <p>
-	From May 01, 2022 to October 01, 2022, I hiked the roughly 2,650-mile long Pacific Crest Trail,
-	which spans from the California/Mexico border to the Washington/Canada border.
+	From May 1 to October 1, 2022, I hiked the roughly 2,650-mile Pacific Crest Trail, which spans
+	from the California/Mexico border to the Washington/Canada border.
 </p>
 
 <p>
@@ -42,9 +42,9 @@
 
 <p>
 	I will also focus on highlights from my trip, which means cutting out a lot of hiking, despite it
-	being most of the experience. This will give the impression that the PCT is just walking from
-	town, to point of interest, to another town, which is definitely not the case. It just better
-	matches my memories.
+	being most of the experience. This will give the impression that the PCT is just walking from town
+	to a point of interest to another town, which is definitely not the case. It just better matches
+	my memories.
 </p>
 
 <p>
@@ -83,7 +83,7 @@
 <p>
 	I adapted much of my writing here from a daily online journal I kept. Originally, I planned on
 	simply rewriting it, but found that the level of detail I wrote day by day varied. I also noticed
-	that most entries began with “I woke up early”.
+	that most entries began with “I woke up early.”
 </p>
 
 <p>
@@ -92,8 +92,8 @@
 </p>
 
 <p>
-	Finally, I will be using everyone's “trail names”, where applicable. Trail names are a long
-	distance hiking tradition, where instead of sharing our real names, we give each other nicknames
+	Finally, I will be using everyone's “trail names”, where applicable. Trail names are a
+	long-distance hiking tradition: instead of sharing our real names, we give each other nicknames
 	based on some attribute or anecdote from the trail.
 </p>
 

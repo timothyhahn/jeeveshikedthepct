@@ -24,7 +24,7 @@ the energy to struggle up even these relatively small hills, but my stomach was 
 As I approached Snoqualmie Pass, the trail increased in rockiness. Despite being mostly downhill, my feet were getting
 torn up and had once again swollen another shoe size past what they already had swollen to.
 
-I also came across many day hikers, which wasn't common so far on the PCT. Because of this, I made extra precautions to
+I also came across many day hikers, which wasn't common so far on the PCT. Because of this, I took extra precautions to
 avoid the lakes and stuck to running inlets as my water sources.
 
 ![Leaving Chinook Pass](https://cdn.jeeveshikedthepct.com/images/53040767-3f96-4f00-03ba-ea1900404700.jpeg)
@@ -40,7 +40,7 @@ avoid the lakes and stuck to running inlets as my water sources.
 ![](https://cdn.jeeveshikedthepct.com/images/9509ca36-4082-4a95-5ac1-265137e5f200.jpeg)
 
 At Snoqualmie, I hobbled down the ski slopes, wishing I could have used the lifts, and decided on a hotel room instead
-of the hiker hostel. This ended up becoming a good idea, as quite a few hikers between White Pass and Snoqualamie had
+of the hiker hostel. This ended up becoming a good idea, as quite a few hikers between White Pass and Snoqualmie had
 come down with something like norovirus. At the hostel, this became somewhat of a disaster. Floss too became ill just
 ahead of me and needed to get a ride to Seattle to recover.
 

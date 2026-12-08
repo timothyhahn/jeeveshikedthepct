@@ -39,20 +39,20 @@ in Stehekin. It was already late afternoon, so I stayed in Mazama for the evenin
 Den was a home owned by a former PCT hiker who allowed hikers to stay during the PCT hiking season. With the fires
 causing havoc, this generosity was extra appreciated.
 
-Knocking on the door, an older man opened the door and invited me in. I blinked and realized that it was Ghost, a trail
+When I knocked, an older man opened the door and invited me in. I blinked and realized that it was Ghost, a trail
 angel I had met my very first week of the PCT. He and his wife were supporting another hiker and planning to drive her
 back down to San Diego when she finished.
 
 I showered, did my laundry, and walked back into town, where I hung out with Rich and Ben. They had been just ahead of
 me for the past few weeks and they had just returned to Mazama after reaching the Canadian border. As I went back to
-Lion's Den, I heard someone softly call out my name, and I was reunited with Bandit. We hung out for on the side of the
+Lion's Den, I heard someone softly call out my name, and I was reunited with Bandit. We hung out on the side of the
 road well past dark, chatting before bed.
 
 As the fires north were intensifying and threatening to close the PCT, I left early the next day, intending to get to
 the border the day after. After Rainy Pass, the trail was beautiful, but the wildfire smoke was settling in the valley
 and anxiety ran up and down the trail.
 
-I made it to Grasshopper Pass at sunset and setup for the night. I was only 37 miles away from the border and vowed to
+I made it to Grasshopper Pass at sunset and set up for the night. I was only 37 miles away from the border and vowed to
 finish up the rest of Washington the next day.
 
 ![](https://cdn.jeeveshikedthepct.com/images/fbdea87e-efe4-4da7-3de8-49b8f9132e00.jpeg)

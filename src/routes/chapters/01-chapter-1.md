@@ -7,8 +7,8 @@ part: 'desert'
 import Images from '$lib/components/Images.svelte';
 </script>
 
-The day before I started I, like many hundreds before me, made my way through San Diego to the house of Scout and
-Frodo's: trail angels who have graciously allowed hikers to stay at their place and prepare for the journey ahead.
+The day before I started, I, like many hundreds before me, made my way through San Diego to the house of Scout and
+Frodo, trail angels who have graciously allowed hikers to stay at their place and prepare for the journey ahead.
 
 There, I met Ant Man, Black Widow, Giggles, and Mug, along with many more hikers who I'd meet again on my
 northbound hike.
@@ -134,7 +134,7 @@ Eventually, we all got rides into Julian from local trail angels. One trail ange
 to me. Once in Julian, we immediately stopped by Mom's, who provided all hikers carrying a PCT permit a free slice of
 pie, where I grabbed a table with Adventure Time, White Stripe, Little Hamster, and Butters. Little Hamster, whom I had
 met under the bridge, and I convinced each other that we both had deserved a nice place in town to stay. We grabbed
-separate rooms at a local AirBnB, while the rest of my gang stayed at the lodge. We all met up later for Cinco de Mayo
+separate rooms at a local Airbnb, while the rest of my gang stayed at the lodge. We all met up later for Cinco de Mayo
 margaritas and dinner.
 
 A local gear outfitter, Two Foot Adventures, arranged rides for us back to Scissor's Crossing, and unlike the rest of my
@@ -153,9 +153,8 @@ before the water cache, which was immaculately maintained by local volunteers, i
 
 ![Some nice light before the dark](https://cdn.jeeveshikedthepct.com/images/d73f4e37-deae-4594-58a1-95cd39620400.jpeg)
 
-The next day, we passed the mile 100 marker and a mile past that we celebrated with a trip to Montezuma Market. There,
-we
-snacked and drank outside the shop to our heart's content, meeting AKA.
+The next day, we passed the mile 100 marker, and a mile past that we celebrated with a trip to Montezuma Market. There,
+we snacked and drank outside the shop to our heart's content, meeting AKA.
 
 Past the cow fields, we set up camp at a dried out creek bed and agreed to do a quick out and back to Eagle Rock, where
 we watched the sun sink into the fields and the stars come out.

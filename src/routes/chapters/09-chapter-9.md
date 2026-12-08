@@ -17,10 +17,10 @@ under the bridge.
 
 As I prepared my ramen, several hikers passed, and I had pleasant conversations with many of them, but before too long
 my food was ready and I was alone. During my first bite, however, I heard one more hiker walk across the bridge, not
-having spotted me, and drop their pack on their other side.
+having spotted me, and drop their pack on the other side.
 
 I didn't see them again for a few minutes until, on the other side of the river, a woman in just her underwear popped
-out of the trees on the other side. Since she still hadn't spotted me, I did my best to gently notify her of my presence
+out of the trees. Since she still hadn't spotted me, I did my best to gently notify her of my presence
 without scaring her.
 
 Moo was a bit surprised by my gentle "hi", but she waved back and did her best to bathe in the shallow waters I was
@@ -74,7 +74,7 @@ The day before making it to Soda Springs, where I planned to hitch into Mt Shast
 central Oregon, meaning that most of the trail in Oregon was closed, albeit in spotty sections, and the Lionshead burn
 from 2021 still closed parts of Northern Oregon.
 
-I decided I was going to attempt to skip past almost of all of Oregon to Timberline Lodge, finish out Washington, and
+I decided I was going to attempt to skip past almost all of Oregon to Timberline Lodge, finish out Washington, and
 then come back to clean up any miles that reopened after I finished. When I encountered Moo and Danger Noodle, I let
 them know my plans. I also had booked a hotel room in Mt. Shasta and invited anyone who needed a place to stay, as most
 hotels in town were fully booked.

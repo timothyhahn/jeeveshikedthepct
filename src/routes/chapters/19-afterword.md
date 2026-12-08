@@ -4,7 +4,7 @@ part: 'end'
 ---
 
 Whenever things got really hard on the PCT, I would use this trick where I would imagine that I was already done. When I
-imagined the end, I expected it to be at the Canadian border. I saw myself surrounded by friends, with having completed
+imagined the end, I expected it to be at the Canadian border. I saw myself surrounded by friends, having completed
 every single step of the PCT.
 
 When I actually got to the end, none of that was true. I showed up to the Timberline Lodge parking lot. It was filled

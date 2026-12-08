@@ -44,7 +44,7 @@ food and drinks from a large Filipino family who was camping near the trail.
 ![A magical Filipino family who gave us all the food and drinks we could take](https://cdn.jeeveshikedthepct.com/images/fde7e2df-ac18-4de7-3eec-b64bd4b26400.jpeg)
 
 The hike from the base of San Jacinto to the I-10 underpass was short, but brutal, with incessant heat and unending
-winds hampering the slog through sand in sapping our strength. Once we reached the underpass, we stretched out and slept
+winds sapping our strength as we slogged through sand. Once we reached the underpass, we stretched out and slept
 until Elleen and her mother drove from LA with groceries and food for the next leg of our journey. As the sun set, we
 made our way to the Mesa Wind Farm under the flower moon.
 
@@ -76,7 +76,7 @@ everyone.
 
 The evening before we reached Big Bear, I was once again behind my group as the sun set. Out of the corner of my eye, I
 saw a figure flash quickly down the trail, about to overtake me. As I stepped to the side to let them pass, I realized
-it was Jupiter, a Youtuber whose videos I had thoroughly enjoyed over the years. We chatted for a while before he raced
+it was Jupiter, a YouTuber whose videos I had thoroughly enjoyed over the years. We chatted for a while before he raced
 ahead. When I caught up to my trail family, who had set up camp right outside a private zoo, they let me know he had
 mentioned our encounter and that I was about to catch up.
 

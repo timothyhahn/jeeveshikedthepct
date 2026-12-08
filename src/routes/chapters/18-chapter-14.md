@@ -120,7 +120,7 @@ who updated me on some of what my trail family had gotten up to since we were al
 ![](https://cdn.jeeveshikedthepct.com/images/cfc8f6e0-d4a5-460a-6c8b-f89292a6a100.jpeg)
 
 I had gotten new shoes at Crater Lake, and the new shoes were unfortunately causing major blisters. As I was so close to
-the end, however, I ignored the pain and a two days later I made it to Willamette Pass where Little Hamster, who had
+the end, however, I ignored the pain and two days later I made it to Willamette Pass where Little Hamster, who had
 just moved to Portland, was waiting for me.
 
 The next section was now closed by a new fire, so she drove me to Sisters, where I picked up my resupply and I returned
@@ -168,7 +168,7 @@ thumb, not expecting much.
 
 Instead, the car screeched to a halt, and the driver ushered me in. He took me about six miles down the road to
 Government Camp, where I thanked him for picking me up and I booked a hotel room to dry off. While this stay was
-extremely unnecessary, allowing my feet to get some rest made the world of difference and the next day I walked the road
+extremely unnecessary, allowing my feet to get some rest made a world of difference and the next day I walked the road
 from Government Camp up the hill to Timberline Lodge.
 
 At Timberline Lodge, I walked up to the sign I had skipped up to several weeks prior and gently rested my hand on it.
