@@ -2,6 +2,7 @@
 	"name": "jeeves-hiked-the-pct",
 	"version": "0.0.1",
 	"private": true,
+	"engines": { "node": "^24.0.0 || >=26.0.0" },
 	"scripts": {
 		"dev": "vite dev --host 0.0.0.0",
 		"build": "vite build",
@@ -18,11 +19,12 @@
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.65.2",
-		"@sveltejs/adapter-static": "^3.0.11",
-		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.2",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/eslint": "8.56.0",
-		"@types/mdast": "^4.0.3",
+		"@types/mdast": "^4.0.4",
+		"@types/node": "^24.19.4",
 		"@typescript-eslint/eslint-plugin": "^6.0.0",
 		"@typescript-eslint/parser": "^6.0.0",
 		"autoprefixer": "^10.4.17",
