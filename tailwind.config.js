@@ -4,17 +4,17 @@ export default {
 		extend: {
 			colors: {
 				jeeves: {
-					50: '#EFEFF0',
-					100: '#DFE0E1',
-					200: '#C0C1C4',
-					300: '#A0A2A6',
-					400: '#808389',
-					500: '#64666B',
-					600: '#4F5054',
-					700: '#3B3C3F',
-					800: '#27282A',
-					900: '#141415',
-					950: '#0A0A0B'
+					50: '#fffdf9',
+					100: '#f8f5ee',
+					200: '#ebe5da',
+					300: '#d7cfc2',
+					400: '#b8aea0',
+					500: '#8a8074',
+					600: '#6c6257',
+					700: '#524b43',
+					800: '#302b26',
+					900: '#1d1b19',
+					950: '#11100f'
 				},
 				desert: {
 					50: '#FEFDF1',
@@ -84,8 +84,8 @@ export default {
 			}
 		},
 		fontFamily: {
-			display: ['Montserrat', 'sans-serif'],
-			body: ['Merriweather', 'serif']
+			display: ['system-ui', 'sans-serif'],
+			body: ['Georgia', 'Cambria', 'serif']
 		}
 	},
 	plugins: []

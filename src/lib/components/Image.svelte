@@ -1,90 +1,43 @@
 <script lang="ts">
 	import type { Image } from '$lib/image';
-	import { createEventDispatcher } from 'svelte';
+
 	export let image: Image;
-	export let size: number;
-	export let mdSize: number = size;
-	export let index: number;
+	export let wide = false;
+	export let onOpen: () => void;
 
-	let imgElement: HTMLImageElement;
+	$: previewUri = wide ? image.imageUri.replace('.jpeg', '-medium.jpeg') : image.imageUri;
+	$: largeImageUri = image.imageUri.replace('.jpeg', '-large.jpeg');
 
-	let loading = true;
-
-	const dispatch = createEventDispatcher<{ openImageModel: { index: number } }>();
-
-	$: if (imgElement) {
-		if (imgElement.complete) {
-			loading = false;
-		} else {
-			imgElement.addEventListener('load', () => {
-				loading = false;
-			});
+	function openImage(event: MouseEvent) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+			return;
 		}
-	}
-	$: publicImageUri =
-		mdSize > 300 ? image.imageUri.replace('.jpeg', '-medium.jpeg') : image.imageUri;
-	$: publicImageAvif = publicImageUri.replace('.jpeg', '.avif');
-	$: publicImageWebp = publicImageUri.replace('.jpeg', '.webp');
-	$: largeImageUri = `${image.imageUri.replace('.jpeg', '-large.jpeg')}`;
-
-	function openImageModal(event: MouseEvent, index: number) {
 		event.preventDefault();
-		// Only open on sm and above
-		if (window.innerWidth <= 768) return;
-		dispatch('openImageModel', { index });
+		onOpen();
 	}
 </script>
 
-<a
-	href={largeImageUri}
-	target="_blank"
-	rel="noopener"
-	on:click={(event) => openImageModal(event, index)}
-	class="group relative cursor-default md:cursor-pointer"
-	style:--photo-size={`${size}px`}
-	style:--photo-md-size={`${mdSize}px`}
->
-	{#if image.caption}
-		<div class="absolute top-0 right-0 mt-1 mr-1 w-8 h-8 md:hidden">
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-chat">
-				<path
-					class="fill-jeeves-100"
-					d="M2 15V5c0-1.1.9-2 2-2h16a2 2 0 0 1 2 2v15a1 1 0 0 1-1.7.7L16.58 17H4a2 2 0 0 1-2-2z"
-				/><path
-					class="fill-jeeves-700"
-					d="M6 7h12a1 1 0 0 1 0 2H6a1 1 0 1 1 0-2zm0 4h8a1 1 0 0 1 0 2H6a1 1 0 0 1 0-2z"
-				/>
-			</svg>
-		</div>
-	{/if}
-	<div class="absolute size-(--photo-size) opacity-50 md:size-(--photo-md-size)">
-		{#if loading}
+<figure class={wide ? 'md:col-span-2' : ''}>
+	<a
+		href={largeImageUri}
+		target="_blank"
+		rel="noopener"
+		aria-label={image.caption ? undefined : 'Open full-size photo'}
+		on:click={openImage}
+		class="block overflow-hidden rounded-md bg-jeeves-200 hover:ring-1 hover:ring-current focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-jeeves-800"
+	>
+		<picture>
+			<source srcset={previewUri.replace('.jpeg', '.avif')} type="image/avif" />
+			<source srcset={previewUri.replace('.jpeg', '.webp')} type="image/webp" />
 			<img
-				class="mx-auto relative h-full w-12 align-middle"
-				src="/tail-spin.svg"
-				alt="Loading indicator"
+				loading="lazy"
+				decoding="async"
+				class="block aspect-square w-full object-cover"
+				src={previewUri}
+				alt={image.caption ?? ''}
+				width={wide ? 610 : 300}
+				height={wide ? 610 : 300}
 			/>
-		{/if}
-	</div>
-	<picture>
-		<source srcset={publicImageAvif} type="image/avif" />
-		<source srcset={publicImageWebp} type="image/webp" />
-		<source srcset={publicImageUri} type="image/jpeg" />
-		<img
-			loading="lazy"
-			class="size-(--photo-size) rounded-md object-cover align-middle md:size-(--photo-md-size)"
-			bind:this={imgElement}
-			src={publicImageUri}
-			alt={image.caption}
-		/>
-	</picture>
-	{#if image.caption}
-		<div
-			class="absolute w-full h-full top-0 left-0 bg-jeeves-900/50 scale-0 text-white rounded-xs p-3 flex items-center content-center group-hover:scale-100 font-display"
-		>
-			<span class="mx-auto">
-				{image.caption}
-			</span>
-		</div>
-	{/if}
-</a>
+		</picture>
+	</a>
+</figure>

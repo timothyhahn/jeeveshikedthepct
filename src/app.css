@@ -1,3 +1,35 @@
 @import 'tailwindcss' source(none);
 @config '../tailwind.config.js';
 @source './';
+
+:root {
+	color-scheme: light dark;
+}
+
+.journal-prose {
+	font-size: clamp(1.125rem, 1.025rem + 0.35vw, 1.3125rem);
+	line-height: 1.65;
+}
+
+.reading-measure,
+.journal-prose :where(p, ul, ol, blockquote) {
+	max-inline-size: 56rem;
+	margin-inline: auto;
+}
+
+.journal-prose :where(p, ul, ol, blockquote) {
+	margin-block: 1em;
+	overflow-wrap: break-word;
+}
+
+.journal-prose :where(p, li) a {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+}
+
+.story-title {
+	font-size: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);
+	line-height: 1.08;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}

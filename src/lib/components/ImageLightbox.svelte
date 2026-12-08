@@ -1,167 +1,110 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { displayImage, type DisplayImageInLightbox } from '$lib/store';
-	import type { Image } from '$lib/image';
-	import { onDestroy, onMount } from 'svelte';
 
-	let images: Image[] = [];
-	let image: Image | undefined;
-	let selectedIndex: number;
-	let width: number;
-	let loading = true;
-	let modal: HTMLDivElement;
-	let modalImage: HTMLImageElement;
-	let display: HTMLDivElement;
+	let modal: HTMLDialogElement;
+	$: selectedIndex = $displayImage?.index ?? 0;
+	$: image = $displayImage?.images[selectedIndex];
+	$: largeImageUri = image?.imageUri.replace('.jpeg', '-large.jpeg');
+	$: if (modal) syncDialog(modal, $displayImage);
 
-	const unsubscribe = displayImage.subscribe((displayImage: DisplayImageInLightbox | null) => {
-		if (displayImage) {
-			images = displayImage.images;
-			selectedIndex = displayImage.index;
-			loading = true;
+	async function syncDialog(dialog: HTMLDialogElement, selection: DisplayImageInLightbox | null) {
+		if (selection) {
+			if (dialog.open) return;
+			await tick();
+			if (dialog.isConnected && !dialog.open && $displayImage === selection) dialog.showModal();
+		} else if (dialog.open) {
+			dialog.close();
 		}
-	});
-
-	onDestroy(() => {
-		unsubscribe();
-	});
-
-	onMount(() => {
-		const handleKeys = (event: KeyboardEvent) => {
-			if (event.key === 'Escape') {
-				closeImage();
-			}
-			if (event.key === 'ArrowLeft') {
-				goLeft();
-			}
-			if (event.key === 'ArrowRight') {
-				goRight();
-			}
-		};
-
-		const handleClick = (event: MouseEvent) => {
-			if (!modal || !display) {
-				return;
-			}
-			if (modal.contains(event.target as Node) && !display.contains(event.target as Node)) {
-				closeImage();
-			}
-		};
-
-		document.addEventListener('keyup', handleKeys, false);
-		document.addEventListener('click', handleClick, false);
-
-		return () => {
-			document.removeEventListener('keyup', handleKeys, false);
-			document.removeEventListener('click', handleClick, false);
-		};
-	});
-	$: image = images?.[selectedIndex];
-	$: largeImageUri = `${image?.imageUri.replace('.jpeg', '-large.jpeg')}`;
-	$: largeImageAvif = `${largeImageUri?.replace('.jpeg', '.avif')}`;
-	$: largeImageWebp = `${largeImageUri?.replace('.jpeg', '.webp')}`;
-
-	$: if (image && modalImage) {
-		if (modalImage.complete) {
-			finishLoading();
-		} else {
-			modalImage.addEventListener('load', finishLoading, { once: true });
-		}
-	}
-
-	function finishLoading() {
-		setTimeout(() => {
-			loading = false;
-		}, 10000);
-	}
-
-	$: if (image && width >= 768) {
-		document.body.classList.add('overflow-hidden');
-	}
-
-	$: if (width < 768) {
-		closeImage();
 	}
 
 	function closeImage() {
 		displayImage.set(null);
-		document.body.classList.remove('overflow-hidden');
-		images = [];
-		selectedIndex = 0;
 	}
 
-	function goLeft() {
-		loading = true;
-		if (selectedIndex === 0) {
-			selectedIndex = images.length - 1;
-		} else {
-			selectedIndex--;
-		}
+	function step(amount: number) {
+		const selection = $displayImage;
+		if (!selection || selection.images.length < 2) return;
+		const count = selection.images.length;
+		const index = (selection.index + amount + count) % count;
+		displayImage.set({ images: selection.images, index });
 	}
 
-	function goRight() {
-		loading = true;
-		if (selectedIndex === images.length - 1) {
-			selectedIndex = 0;
-		} else {
-			selectedIndex++;
+	function handleKeys(event: KeyboardEvent) {
+		if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+			event.preventDefault();
+			step(event.key === 'ArrowLeft' ? -1 : 1);
 		}
 	}
 </script>
 
-<svelte:window bind:innerWidth={width} />
-
-{#if image}
-	<!-- Only open on sm and above -->
-	<div
-		id="modal"
-		bind:this={modal}
-		class="hidden fixed top-0 left-0 z-50 w-screen h-screen bg-gray-900/90 sm:flex justify-center items-center"
-	>
-		<button class="fixed z-60 top-1 right-3 text-white text-3xl font-bold" on:click={closeImage}>
-			&times
-		</button>
-		<div class="h-[100vh] my-auto flex flex-col" bind:this={display}>
-			<div
-				class="text-center text-jeeves-100 text-xl h-[3%] mt-12 align-middle shrink font-display"
-			>
-				{#if image.caption}
-					{image.caption}
-				{/if}
+<dialog
+	id="modal"
+	bind:this={modal}
+	aria-label="Photo viewer"
+	class="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-[calc(100%-1.5rem)] overflow-auto rounded-xl bg-jeeves-950 text-jeeves-50 shadow-xl backdrop:bg-jeeves-950/80 sm:w-auto"
+	on:keydown={handleKeys}
+	on:pointerdown={(event) => {
+		if (event.target === modal) closeImage();
+	}}
+	on:close={() => {
+		if (!modal.open) closeImage();
+	}}
+>
+	{#if image && largeImageUri && $displayImage}
+		<div class="mx-auto flex flex-col gap-3 px-4 py-3 font-display sm:px-6">
+			<div class="flex items-center justify-between gap-4 text-sm">
+				<span aria-live="polite">{selectedIndex + 1} / {$displayImage.images.length}</span>
+				<button
+					type="button"
+					class="min-h-11 cursor-pointer rounded-md px-3 py-2 hover:bg-jeeves-800 focus-visible:outline-2"
+					on:click={closeImage}
+				>
+					Close <span aria-hidden="true">×</span>
+				</button>
 			</div>
-			{#if images.length > 1}
-				<button class="text-white fixed left-1.5 xl:left-12 top-12 xl:top-1/2" on:click={goLeft}>
-					&#60;
-				</button>
-			{/if}
-			{#if images.length > 1}
-				<button class="text-white fixed right-1.5 xl:right-12 top-12 xl:top-1/2" on:click={goRight}>
-					&#62;
-				</button>
-			{/if}
-			<div class="mt-3 h-[85%] grow flex justify-center">
+			<figure>
 				{#key selectedIndex}
 					<picture>
-						<source srcset={largeImageAvif} type="image/avif" />
-						<source srcset={largeImageWebp} type="image/webp" />
-						<source srcset={largeImageUri} type="image/jpeg" />
+						<source srcset={largeImageUri.replace('.jpeg', '.avif')} type="image/avif" />
+						<source srcset={largeImageUri.replace('.jpeg', '.webp')} type="image/webp" />
 						<img
-							bind:this={modalImage}
-							id={image.imageUri}
-							class="mx-auto my-auto max-h-[93%] z-50 align-middle shadow-jeeves-900 shadow-xl rounded-md"
+							class="mx-auto block max-h-[calc(100dvh-13rem)] max-w-full rounded-md object-contain"
 							src={largeImageUri}
-							alt={image.caption}
+							alt={image.caption ?? ''}
 						/>
 					</picture>
 				{/key}
-
-				{#if loading}
-					<img class="left-1/2 top-1/2 fixed -z-10" src="/puff.svg" alt="Loading indicator" />
+				{#if image.caption}
+					<figcaption class="mx-auto mt-3 max-w-[60ch] text-center text-sm text-jeeves-200">
+						{image.caption}
+					</figcaption>
 				{/if}
-			</div>
-			{#if images.length > 1}
-				<div class="left-1/2 bottom-0 fixed">
-					<p class="text-white text-xl font-display">{selectedIndex + 1}/{images.length}</p>
+			</figure>
+			{#if $displayImage.images.length > 1}
+				<div class="flex justify-between gap-4 text-sm">
+					<button
+						type="button"
+						class="min-h-11 cursor-pointer rounded-md px-3 py-2 hover:bg-jeeves-800 focus-visible:outline-2"
+						on:click={() => step(-1)}
+					>
+						<span aria-hidden="true">←</span> Previous photo
+					</button>
+					<button
+						type="button"
+						class="min-h-11 cursor-pointer rounded-md px-3 py-2 hover:bg-jeeves-800 focus-visible:outline-2"
+						on:click={() => step(1)}
+					>
+						Next photo <span aria-hidden="true">→</span>
+					</button>
 				</div>
 			{/if}
 		</div>
-	</div>
-{/if}
+	{/if}
+</dialog>
+
+<style>
+	:global(body:has(dialog#modal[open])) {
+		overflow: hidden;
+	}
+</style>

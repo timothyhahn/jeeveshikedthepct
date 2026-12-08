@@ -9,18 +9,14 @@
 	let dom: HTMLElement | null = null;
 	let subitem: HTMLElement | null = null;
 
-	let highlightClass = '';
-	$: if (part === 'desert') {
-		highlightClass = 'hover:bg-desert-400 dark:hover:bg-desert-800';
-	} else if (part === 'sierras') {
-		highlightClass = 'hover:bg-sierras-400 dark:hover:bg-sierras-800';
-	} else if (part === 'norcal') {
-		highlightClass = 'hover:bg-norcal-300 dark:hover:bg-norcal-800';
-	} else if (part === 'cascades') {
-		highlightClass = 'hover:bg-cascades-200 dark:hover:bg-cascades-800';
-	} else if (part === 'end') {
-		highlightClass = 'hover:bg-end-200 dark:hover:bg-end-400';
-	}
+	let toggle: HTMLButtonElement;
+	const dotColors = {
+		desert: 'bg-desert-700',
+		sierras: 'bg-sierras-700',
+		norcal: 'bg-norcal-600',
+		cascades: 'bg-cascades-600 dark:bg-cascades-400',
+		end: 'bg-end-400 dark:bg-end-300'
+	};
 
 	onMount(() => {
 		const handleOutsideClick = (event: MouseEvent) => {
@@ -38,6 +34,7 @@
 		const handleEscape = (event: KeyboardEvent) => {
 			if (show && event.key === 'Escape') {
 				show = false;
+				if (dom?.contains(document.activeElement)) toggle.focus();
 			}
 		};
 
@@ -51,33 +48,41 @@
 	});
 </script>
 
-<div class="relative inline-block text-left px-3 hover:cursor-pointer" bind:this={dom}>
-	<div>
-		<button
-			type="button"
-			class="hover:cursor-pointer rounded-sm px-2 py-1 text-xs font-semibold bg-jeeves-100 text-jeeves-800 dark:bg-jeeves-800 dark:text-jeeves-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-			{highlightClass}
-			"
-			id="menu-button"
-			aria-expanded="true"
-			aria-haspopup="true"
-			on:click={() => (show = !show)}
-		>
-			{name}
-		</button>
-	</div>
-	{#if show}
+<div
+	class="relative px-1 text-left"
+	role="group"
+	bind:this={dom}
+	on:pointerenter={(event) => {
+		if (event.pointerType === 'mouse') show = true;
+	}}
+	on:pointerleave={(event) => {
+		if (event.pointerType === 'mouse' && !subitem?.contains(document.activeElement)) show = false;
+	}}
+	on:focusout={(event) => {
+		if (!(event.relatedTarget instanceof Node) || !dom?.contains(event.relatedTarget)) show = false;
+	}}
+>
+	<button
+		type="button"
+		bind:this={toggle}
+		class="flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-2 text-xs font-semibold hover:bg-jeeves-200 focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-jeeves-800"
+		aria-expanded={show}
+		aria-controls="chapter-list-{part}"
+		on:click={() => (show = !show)}
+	>
+		<span class="size-2 shrink-0 rounded-full {dotColors[part]}" aria-hidden="true"></span>
+		{name}
+	</button>
+	<div
+		id="chapter-list-{part}"
+		class="absolute right-0 top-full z-10 w-64 pt-2"
+		hidden={!show}
+		bind:this={subitem}
+	>
 		<div
-			class="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-jeeves-100 text-jeeves-100 shadow-lg ring-1 ring-black/5 focus:outline-hidden"
-			role="menu"
-			aria-orientation="vertical"
-			aria-labelledby="menu-button"
-			tabindex="-1"
-			bind:this={subitem}
+			class="rounded-md border border-jeeves-300 bg-jeeves-50 p-1 shadow-lg dark:border-jeeves-700 dark:bg-jeeves-900"
 		>
-			<div class="py-1" role="none">
-				<slot />
-			</div>
+			<slot />
 		</div>
-	{/if}
+	</div>
 </div>

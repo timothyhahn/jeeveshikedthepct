@@ -4,64 +4,46 @@
 
 	export let data: PageData;
 
-	let horizontalRuleClass = '';
-	$: if (data.part === 'desert') {
-		horizontalRuleClass = 'border-desert-700 dark:border-desert-300';
-	} else if (data.part === 'sierras') {
-		horizontalRuleClass = 'border-sierras-400 dark:border-sierras-800';
-	} else if (data.part === 'norcal') {
-		horizontalRuleClass = 'border-norcal-300 dark:border-norcal-800';
-	} else if (data.part === 'cascades') {
-		horizontalRuleClass = 'border-cascades-500 dark:border-cascades-300';
-	} else if (data.part === 'end') {
-		horizontalRuleClass = 'border-end-200 dark:border-end-400';
-	}
+	const accents = {
+		desert: 'bg-desert-700 dark:bg-desert-300',
+		sierras: 'bg-sierras-700 dark:bg-sierras-300',
+		norcal: 'bg-norcal-700 dark:bg-norcal-300',
+		cascades: 'bg-cascades-600 dark:bg-cascades-300',
+		end: 'bg-end-400 dark:bg-end-200'
+	};
 
-	function getSectionClass(section: PageData['nextChapterSection']) {
-		if (section === 'desert') {
-			return 'text-desert-800 hover:text-desert-900 dark:text-desert-100 dark:hover:text-desert-200';
-		} else if (section === 'sierras') {
-			return 'text-sierras-700 hover:text-sierras-800 dark:text-sierras-800';
-		} else if (section === 'norcal') {
-			return 'text-norcal-700 hover:text-norcal-800 dark:text-norcal-800';
-		} else if (section === 'cascades') {
-			return 'text-cascades-600 hover:text-cascades-800 dark:text-cascades-300';
-		} else if (section === 'end') {
-			return 'text-end-400 hover:text-end-500 dark:text-end-300';
-		}
-	}
+	$: accent = accents[data.part as keyof typeof accents] ?? 'bg-jeeves-500';
 </script>
 
 <svelte:head>
 	<title>Jeeves Hiked the PCT: {data.title}</title>
 </svelte:head>
 
-<article class="min-h-[70vh] m">
-	<h2 class="text-4xl py-3 mb-6">{data.title}</h2>
-	<hr class="mb-4 {horizontalRuleClass}" />
-
+<article>
+	<header class="reading-measure pt-7 sm:pt-14">
+		<div class="mb-5 h-1 w-12 rounded-full {accent}" aria-hidden="true"></div>
+		<h1 class="story-title">{data.title}</h1>
+	</header>
 	<svelte:component this={data.content} />
 </article>
 
-<!-- Page Navigation -->
-<nav class="flex items-center justify-between lg:px-32 mt-6 font-display" data-sveltekit-reload>
-	{#if data.previousChapter}
-		<div class="-mt-px flex w-0 flex-1">
-			<a
-				class={getSectionClass(data.previousChapterSection)}
-				href="/chapters/{data.previousChapter}"
-			>
-				Previous
+{#if data.previousChapter || data.nextChapter}
+	<nav
+		class="reading-measure mt-12 flex justify-between gap-3 border-t border-jeeves-300 pt-5 font-display text-sm font-semibold dark:border-jeeves-700"
+		aria-label="Chapter navigation"
+		data-sveltekit-reload
+	>
+		{#if data.previousChapter}
+			<a class="py-2 hover:underline" href="/chapters/{data.previousChapter}">
+				<span aria-hidden="true">←</span> Previous
 			</a>
-		</div>
-	{/if}
-	{#if data.nextChapter}
-		<div class="-mt-px flex w-0 flex-1 justify-end cursor-pointer">
-			<a class={getSectionClass(data.nextChapterSection)} href="/chapters/{data.nextChapter}">
-				Next
+		{/if}
+		{#if data.nextChapter}
+			<a class="ml-auto py-2 hover:underline" href="/chapters/{data.nextChapter}">
+				Next <span aria-hidden="true">→</span>
 			</a>
-		</div>
-	{/if}
-</nav>
+		{/if}
+	</nav>
+{/if}
 
 <ImageLightbox />

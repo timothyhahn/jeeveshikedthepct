@@ -37,7 +37,7 @@
 			case 'sierras':
 				return 'text-sierras-500';
 			case 'norcal':
-				return 'text-norcal-600';
+				return 'text-norcal-300';
 			case 'cascades':
 				return 'text-cascades-400';
 			case 'end':
@@ -48,13 +48,15 @@
 
 <header>
 	<nav
-		class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
+		class="mx-auto mb-4 flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8"
 		aria-label="Global"
 		data-sveltekit-reload
 	>
 		<!-- Title -->
 		<div class="flex lg:flex-1">
-			<a href="/"><h1 class="w-auto text-lg">Jeeves Hiked the PCT</h1></a>
+			<a class="text-lg font-semibold tracking-tight hover:underline" href="/">
+				Jeeves Hiked the PCT
+			</a>
 		</div>
 
 		<!-- Main Dropdown menus -->
@@ -62,7 +64,7 @@
 			{#each parts as part (part.id)}
 				<Dropdown name={part.name} part={part.id}>
 					{#each chaptersMap[part.id] ?? [] as chapter (chapter.path)}
-						<DropdownItem link={`/chapters/${chapter.path}`} part={part.id}>
+						<DropdownItem link={`/chapters/${chapter.path}`}>
 							{chapter.meta.title}
 						</DropdownItem>
 					{/each}
@@ -74,7 +76,7 @@
 		<div class="lg:hidden flex">
 			<button
 				type="button"
-				class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-jeeves-800 dark:text-jeeves-100"
+				class="-m-2.5 inline-flex cursor-pointer items-center justify-center rounded-md p-2.5 text-jeeves-800 dark:text-jeeves-100"
 				on:click={() => {
 					showMobileMenu = true;
 				}}
@@ -107,7 +109,7 @@
 				<div class="flex items-center justify-end">
 					<button
 						type="button"
-						class="-m-2.5 rounded-md p-2.5 text-jeeves-100"
+						class="-m-2.5 cursor-pointer rounded-md p-2.5 text-jeeves-100"
 						on:click={closeMobileMenu}
 					>
 						<span class="sr-only">Close menu</span>

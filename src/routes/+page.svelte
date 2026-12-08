@@ -6,18 +6,16 @@
 	<title>Jeeves Hiked the PCT</title>
 </svelte:head>
 
-<div class="m-auto w-full max-h-[300px] relative">
-	<img
-		class="object-cover w-full h-[300px]"
-		src="https://imagedelivery.net/dYSa6ZWs-G98WVtkaZGBFQ/d1527443-7a59-46d8-a79b-585801859700/medium"
-		alt="PCT Emblem"
-	/>
-	<div
-		class="w-full absolute bottom-0 top-0 shadow-[0_0_8px_8px_rgb(223,224,225,1.0)_inset] dark:shadow-[0_0_12px_12px_rgb(20,20,21,1.0)_inset]"
-	></div>
-</div>
+<img
+	class="mx-auto h-[clamp(13rem,34vw,21rem)] w-full max-w-4xl rounded-lg object-cover"
+	src="https://imagedelivery.net/dYSa6ZWs-G98WVtkaZGBFQ/d1527443-7a59-46d8-a79b-585801859700/medium"
+	alt="Pacific Crest Trail emblem mounted on a tree"
+	fetchpriority="high"
+/>
 
-<h1 class="text-4xl py-3">Introduction</h1>
+<div class="reading-measure mt-9 sm:mt-12">
+	<h1 class="story-title">Introduction</h1>
+</div>
 
 <p>
 	From May 01, 2022 to October 01, 2022, I hiked the roughly 2,650-mile long Pacific Crest Trail,
@@ -153,10 +151,11 @@
 	</li>
 </ul>
 
-<a
-	class="float-right mx-6 text-desert-800 hover:text-desert-900 dark:text-desert-100 dark:hover:text-desert-200 hover:underline"
-	href="/chapters/01-chapter-1"
->
-	Start
-</a>
-<div class="clear-both"></div>
+<div class="reading-measure mt-8">
+	<a
+		class="inline-flex items-center gap-2 rounded-md bg-desert-200 px-4 py-2 font-display text-sm font-semibold text-jeeves-900 hover:bg-desert-300 focus-visible:outline-2 focus-visible:outline-offset-4"
+		href="/chapters/01-chapter-1"
+	>
+		Start <span aria-hidden="true">→</span>
+	</a>
+</div>
