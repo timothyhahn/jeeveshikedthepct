@@ -1,4 +1,5 @@
 <script>
+	import ChapterNav from '$lib/components/ChapterNav.svelte';
 	import LinkItem from '$lib/components/LinkItem.svelte';
 </script>
 
@@ -151,11 +152,4 @@
 	</li>
 </ul>
 
-<div class="reading-measure mt-8">
-	<a
-		class="inline-flex items-center gap-2 rounded-md bg-desert-200 px-4 py-2 font-display text-sm font-semibold text-jeeves-900 hover:bg-desert-300 focus-visible:outline-2 focus-visible:outline-offset-4"
-		href="/chapters/01-chapter-1"
-	>
-		Start <span aria-hidden="true">→</span>
-	</a>
-</div>
+<ChapterNav next={{ href: '/chapters/01-chapter-1', label: 'Start', part: 'desert' }} />

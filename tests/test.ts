@@ -20,6 +20,26 @@ test('readers can start the story and turn to the next chapter', async ({ page }
 	).toBeVisible();
 });
 
+test('chapter navigation uses the destination section color', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'light' });
+	const nav = page.getByRole('navigation', { name: 'Chapter navigation' });
+	const accent = (label: string) =>
+		nav
+			.getByRole('link', { name: label, exact: true })
+			.locator('span')
+			.evaluate((arrow) => getComputedStyle(arrow).color);
+	await page.goto('/', { waitUntil: 'domcontentloaded' });
+	const desert = await accent('Start');
+	await expect(nav.getByRole('link', { name: 'Start' })).toHaveCSS(
+		'background-color',
+		'rgba(0, 0, 0, 0)'
+	);
+
+	await page.goto('/chapters/04-chapter-4/', { waitUntil: 'domcontentloaded' });
+	expect(await accent('Previous')).toBe(desert);
+	expect(await accent('Next')).not.toBe(desert);
+});
+
 test('the chapter menu works by keyboard', async ({ page }) => {
 	await page.goto('/', { waitUntil: 'domcontentloaded' });
 	const menu = page.getByRole('button', { name: 'Part 1 - The Desert' });

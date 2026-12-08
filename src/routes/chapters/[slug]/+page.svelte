@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChapterNav from '$lib/components/ChapterNav.svelte';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
 	import type { PageData } from './$types';
 
@@ -35,23 +36,18 @@
 	</article>
 </div>
 
-{#if data.previousChapter || data.nextChapter}
-	<nav
-		class="reading-measure mt-12 flex justify-between gap-3 border-t border-jeeves-300 pt-5 font-display text-sm font-semibold dark:border-jeeves-700"
-		aria-label="Chapter navigation"
-		data-sveltekit-reload
-	>
-		{#if data.previousChapter}
-			<a class="py-2 hover:underline" href="/chapters/{data.previousChapter}">
-				<span aria-hidden="true">←</span> Previous
-			</a>
-		{/if}
-		{#if data.nextChapter}
-			<a class="ml-auto py-2 hover:underline" href="/chapters/{data.nextChapter}">
-				Next <span aria-hidden="true">→</span>
-			</a>
-		{/if}
-	</nav>
-{/if}
+<ChapterNav
+	previous={data.previousChapter
+		? {
+				href: `/chapters/${data.previousChapter}`,
+				label: 'Previous',
+				part: data.previousChapterSection
+			}
+		: undefined}
+	next={data.nextChapter
+		? { href: `/chapters/${data.nextChapter}`, label: 'Next', part: data.nextChapterSection }
+		: undefined}
+	reload
+/>
 
 <ImageLightbox />
