@@ -1,11 +1,28 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import map from '$lib/data/pct-map.json';
 	import { coverageDashes, type TrailSpan } from '$lib/trail-coverage';
 
 	export let covered: TrailSpan[] = [];
 
 	const { frame, states, labels, trail } = map;
+	let entering = false;
 	$: dashes = coverageDashes(covered);
+
+	onMount(() => {
+		try {
+			const key = 'pct-map-entrance';
+			if (sessionStorage.getItem(key)) return;
+			sessionStorage.setItem(key, '1');
+		} catch {
+			// Without tab storage, show the map without replaying an entrance at each page.
+			return;
+		}
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		entering = true;
+		const timer = window.setTimeout(() => (entering = false), 960);
+		return () => window.clearTimeout(timer);
+	});
 </script>
 
 <svg
@@ -15,20 +32,21 @@
 	height={frame.height}
 	role="img"
 	aria-labelledby="pct-map-title pct-map-description"
+	class:entering
 >
 	<title id="pct-map-title">The Pacific Crest Trail</title>
 	<desc id="pct-map-description">
 		The route from Mexico through California, Oregon, and Washington to Canada. The stronger line
 		shows route coverage at this point in the journal. State outlines from Natural Earth.
 	</desc>
-	{#each Object.entries(states) as [name, outline] (name)}
-		<path d={outline} class="state" class:oregon={name === 'Oregon'} />
+	{#each Object.entries(states) as [name, outline], index (name)}
+		<path d={outline} class="state" class:oregon={name === 'Oregon'} style:--reveal-step={index} />
 	{/each}
 	{#each labels as { name, position: [x, y] } (name)}
 		<text {x} {y}>{name}</text>
 	{/each}
-	<path d={trail} class="trail-halo" />
-	<path d={trail} class="trail" />
+	<path d={trail} pathLength="1" class="trail-halo" />
+	<path d={trail} pathLength="1" class="trail" />
 	{#if covered.length}
 		<path d={trail} pathLength="1" stroke-dasharray={dashes} class="walked" />
 	{/if}
@@ -105,5 +123,43 @@
 	.walked {
 		stroke: var(--walked);
 		stroke-width: 2.5;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.entering .state {
+			animation: appear 240ms ease-out calc(var(--reveal-step) * 75ms) both;
+		}
+
+		.entering text {
+			animation: appear 180ms ease-out 280ms both;
+		}
+
+		.entering .trail,
+		.entering .trail-halo {
+			stroke-dasharray: 1 1;
+			animation: trace 500ms ease-in-out 260ms both;
+		}
+
+		.entering .walked {
+			animation: appear 180ms ease-out 760ms both;
+		}
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes trace {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
 	}
 </style>

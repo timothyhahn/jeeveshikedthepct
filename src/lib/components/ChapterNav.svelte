@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Chapter } from '$lib';
 
-	type Destination = { href: string; label: string; part: Chapter | null };
+	type Destination = { href: string; label: string; part: Chapter | null; prominent?: boolean };
 
 	export let previous: Destination | undefined = undefined;
 	export let next: Destination | undefined = undefined;
@@ -29,7 +29,12 @@
 			</a>
 		{/if}
 		{#if next}
-			<a class="ml-auto py-2 hover:underline" href={next.href}>
+			<a
+				class="ml-auto py-2 {next.prominent
+					? 'text-lg underline underline-offset-4'
+					: 'hover:underline'}"
+				href={next.href}
+			>
 				{next.label}
 				<span class={next.part ? accents[next.part] : ''} aria-hidden="true">→</span>
 			</a>

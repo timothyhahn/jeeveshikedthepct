@@ -152,4 +152,6 @@
 	</li>
 </ul>
 
-<ChapterNav next={{ href: '/chapters/01-chapter-1', label: 'Start', part: 'desert' }} />
+<ChapterNav
+	next={{ href: '/chapters/01-chapter-1', label: 'Start reading', part: 'desert', prominent: true }}
+/>

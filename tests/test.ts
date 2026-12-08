@@ -10,7 +10,7 @@ test('readers can start the story and turn to the next chapter', async ({ page }
 	await expect(page.getByRole('heading', { level: 1, name: 'Introduction' })).toBeVisible();
 	await page.evaluate(() => (document.documentElement.dataset.smokeTest = 'same-document'));
 
-	await page.getByRole('link', { name: 'Start', exact: true }).click();
+	await page.getByRole('link', { name: 'Start reading', exact: true }).click();
 	await expect(page.getByRole('heading', { name: 'Chapter 1: Mexico to Idyllwild' })).toBeVisible();
 	await expect(page.locator('html')).toHaveAttribute('data-smoke-test', 'same-document');
 
@@ -18,6 +18,24 @@ test('readers can start the story and turn to the next chapter', async ({ page }
 	await expect(
 		page.getByRole('heading', { name: 'Chapter 2: Idyllwild to Wrightwood' })
 	).toBeVisible();
+});
+
+test('the intro has one visible reading link below the downloads', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 850 });
+	await page.goto('/', { waitUntil: 'domcontentloaded' });
+	const links = page.getByRole('link', { name: 'Start reading', exact: true });
+	const start = page
+		.getByRole('navigation', { name: 'Chapter navigation' })
+		.getByRole('link', { name: 'Start reading', exact: true });
+	await expect(links).toHaveCount(1);
+	await expect(start).toHaveAttribute('href', '/chapters/01-chapter-1');
+	await expect(start).toHaveCSS('text-decoration-line', 'underline');
+	const download = await page.getByRole('link', { name: 'Markdown', exact: true }).boundingBox();
+	const action = await start.boundingBox();
+	if (!download || !action) throw new Error('Expected downloads followed by Start reading');
+	expect(action.y).toBeGreaterThan(download.y + download.height);
+	await start.click();
+	await expect(page.getByRole('heading', { name: 'Chapter 1: Mexico to Idyllwild' })).toBeVisible();
 });
 
 test('chapter navigation uses the destination section color', async ({ page }) => {
@@ -29,8 +47,8 @@ test('chapter navigation uses the destination section color', async ({ page }) =
 			.locator('span')
 			.evaluate((arrow) => getComputedStyle(arrow).color);
 	await page.goto('/', { waitUntil: 'domcontentloaded' });
-	const desert = await accent('Start');
-	await expect(nav.getByRole('link', { name: 'Start' })).toHaveCSS(
+	const desert = await accent('Start reading');
+	await expect(nav.getByRole('link', { name: 'Start reading', exact: true })).toHaveCSS(
 		'background-color',
 		'rgba(0, 0, 0, 0)'
 	);

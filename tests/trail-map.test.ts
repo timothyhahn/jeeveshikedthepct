@@ -17,6 +17,7 @@ test('coverage grows, pauses in town, and carries between chapters', async ({ pa
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto(chapter('01-chapter-1'), { waitUntil: 'domcontentloaded' });
 	await expect(progress(page).getByText('Southern terminus')).toBeVisible();
+	await expect(progress(page).getByRole('img')).not.toHaveClass(/\bentering\b/);
 	await expect(fill(page)).toHaveCount(0);
 
 	await read(page, 'Scissors Crossing');
@@ -67,6 +68,30 @@ test('the flip leaves an unfilled gap, and the afterword preserves the finish', 
 	await page.goto(chapter('19-afterword'), { waitUntil: 'domcontentloaded' });
 	await expect(progress(page).getByText('Mile 2100', { exact: true })).toBeVisible();
 	await expect(fill(page)).toHaveAttribute('stroke-dasharray', finish);
+});
+
+test('the map entrance plays on first opening and not after a chapter reload', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 850 });
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	const map = progress(page);
+	const svg = map.getByRole('img', { name: 'The Pacific Crest Trail' });
+	const toggle = map.getByText('Trail map', { exact: true });
+	const seen = () => page.evaluate(() => sessionStorage.getItem('pct-map-entrance'));
+
+	await page.goto(chapter('01-chapter-1'), { waitUntil: 'domcontentloaded' });
+	await expect(toggle).toBeVisible();
+	await expect(svg).toHaveCount(0);
+	expect(await seen()).toBeNull();
+	await toggle.click();
+	await expect(svg).toHaveClass(/\bentering\b/);
+	expect(await seen()).toBe('1');
+	await expect(svg).not.toHaveClass(/\bentering\b/);
+
+	await page.goto(chapter('02-chapter-2'), { waitUntil: 'domcontentloaded' });
+	await toggle.click();
+	await expect(svg).toBeVisible();
+	await expect(svg).not.toHaveClass(/\bentering\b/);
+	expect(await seen()).toBe('1');
 });
 
 test('the map fits beside desktop prose and opens on demand on phones', async ({ page }) => {
