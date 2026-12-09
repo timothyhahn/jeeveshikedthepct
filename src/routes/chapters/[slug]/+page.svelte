@@ -59,6 +59,19 @@
 <ImageLightbox />
 
 <style>
+	/* Keep the 44px mobile trail tab clear of the text and photos. */
+	@media screen and (width < 64rem) {
+		.chapter-spread {
+			padding-inline-start: calc(1.75rem + env(safe-area-inset-left));
+		}
+	}
+
+	@media screen and (40rem <= width < 64rem) {
+		.chapter-spread {
+			padding-inline-start: calc(1rem + env(safe-area-inset-left));
+		}
+	}
+
 	@media screen and (min-width: 75rem) and (min-height: 34rem) {
 		.chapter-spread {
 			--spread-width: min(89rem, calc(100vw - 2 * clamp(1.25rem, 3vw, 2.5rem)));

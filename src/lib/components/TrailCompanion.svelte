@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import MobileTrailMap from './MobileTrailMap.svelte';
 	import PctTrailMap from './PctTrailMap.svelte';
 	import map from '$lib/data/pct-map.json';
 	import { mergeSpans, sweepCoverage, type TrailSpan } from '$lib/trail-coverage';
@@ -21,7 +22,8 @@
 	let pulses: Pulse[] = [];
 	let covered: TrailSpan[] = [];
 	let index = -1;
-	let open = false;
+	let isDesktop = false;
+	let mobileOpen = false;
 	let position: number | undefined;
 
 	$: pulse = pulses[index];
@@ -57,7 +59,8 @@
 		let motionFrame = 0;
 
 		function syncDesktop() {
-			open = desktop.matches;
+			isDesktop = desktop.matches;
+			if (isDesktop) mobileOpen = false;
 		}
 
 		function setPulse(next: number) {
@@ -85,7 +88,7 @@
 				from === target ||
 				!continuous ||
 				unchanged ||
-				!open ||
+				(!isDesktop && !mobileOpen) ||
 				reducedMotion.matches
 			) {
 				position = target;
@@ -143,43 +146,56 @@
 	});
 </script>
 
+{#snippet landmark(current: Pulse)}
+	<div class="font-semibold" data-current-landmark>{current.label}</div>
+	<div class="mt-0.5 text-jeeves-700 dark:text-jeeves-300">
+		{current.mile === undefined ? 'Off trail' : `Mile ${current.mile}`}
+	</div>
+{/snippet}
+
+{#snippet credits()}
+	<small class="mt-1 block text-[0.625rem] text-jeeves-700 dark:text-jeeves-300">
+		Trail data: <a
+			href="https://www.pcta.org/discover-the-trail/maps/pct-data/"
+			class="underline"
+			aria-label="Pacific Crest Trail Association trail data"
+		>
+			PCTA
+		</a>
+		·
+		<a href="https://creativecommons.org/licenses/by/4.0/" class="underline">CC BY 4.0</a>
+	</small>
+{/snippet}
+
 {#if pulse}
 	<aside
 		class="trail-companion font-display"
 		aria-label="Trail progress"
 		style:--map-aspect={map.frame.height / map.frame.width}
 	>
-		<details bind:open>
-			<summary class="cursor-pointer rounded-md py-2 text-sm font-semibold hover:underline">
-				Trail map
-			</summary>
-			{#if open}
+		{#if isDesktop}
+			<div class="map-sticky">
 				<div class="map-graphic">
 					<PctTrailMap {covered} />
-					<div class="landmark min-h-16 px-1 py-2 text-xs">
-						<div class="font-semibold" data-current-landmark>{pulse.label}</div>
-						<div class="mt-0.5 text-jeeves-700 dark:text-jeeves-300">
-							{#if pulse.mile !== undefined}
-								Mile {pulse.mile}
-							{:else}
-								Off trail
-							{/if}
-						</div>
-						<small class="mt-1 block text-[0.625rem] text-jeeves-700 dark:text-jeeves-300">
-							Trail data: <a
-								href="https://www.pcta.org/discover-the-trail/maps/pct-data/"
-								class="underline"
-								aria-label="Pacific Crest Trail Association trail data"
-							>
-								PCTA
-							</a>
-							·
-							<a href="https://creativecommons.org/licenses/by/4.0/" class="underline">CC BY 4.0</a>
-						</small>
+					<div class="min-h-16 px-1 py-2 text-center text-xs">
+						{@render landmark(pulse)}
+						{@render credits()}
 					</div>
 				</div>
-			{/if}
-		</details>
+			</div>
+		{:else}
+			<MobileTrailMap mile={pulse.mile} {covered} bind:open={mobileOpen}>
+				{#snippet graphic()}
+					<div class="drawer-map text-center">
+						<div class="mb-3 text-sm">
+							{@render landmark(pulse)}
+						</div>
+						<PctTrailMap {covered} />
+						{@render credits()}
+					</div>
+				{/snippet}
+			</MobileTrailMap>
+		{/if}
 	</aside>
 {/if}
 
@@ -189,8 +205,9 @@
 		margin-inline: auto;
 	}
 
-	details {
-		max-width: 21rem;
+	.drawer-map {
+		width: min(100%, 22rem, calc(max(17rem, 100dvh - 10rem) / var(--map-aspect)));
+		margin-inline: auto;
 	}
 
 	@media screen and (min-width: 75rem) and (min-height: 34rem) {
@@ -200,14 +217,9 @@
 			padding-block-start: var(--map-drop);
 		}
 
-		details {
+		.map-sticky {
 			position: sticky;
 			top: calc(clamp(2rem, 7dvh, 4.75rem) + var(--map-drop));
-			max-width: none;
-		}
-
-		summary {
-			display: none;
 		}
 
 		.map-graphic {
@@ -217,10 +229,6 @@
 				calc(min(68dvh, 100dvh - 10.5rem - var(--map-drop)) / var(--map-aspect))
 			);
 			margin-inline: auto;
-		}
-
-		.landmark {
-			text-align: center;
 		}
 	}
 </style>

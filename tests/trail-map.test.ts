@@ -5,11 +5,17 @@ const progress = (page: Page) => page.getByRole('complementary', { name: 'Trail 
 const fill = (page: Page) => progress(page).locator('path.walked');
 const coverage = async (page: Page) => (await fill(page).getAttribute('d')) ?? '';
 const segments = (path: string) => path.split('M').slice(1);
+const mapTab = (page: Page) => page.getByRole('button', { name: /^Trail map ·/ });
+const drawer = (page: Page) => page.getByRole('dialog', { name: 'Trail map' });
 
-async function read(page: Page, label: string) {
+async function scrollToBeat(page: Page, label: string) {
 	await page.locator(`[data-trail-beat="${label}"]`).evaluate((anchor) => {
 		window.scrollBy(0, anchor.getBoundingClientRect().top - window.innerHeight * 0.39);
 	});
+}
+
+async function read(page: Page, label: string) {
+	await scrollToBeat(page, label);
 	await expect(progress(page).getByText(label, { exact: true })).toBeVisible();
 }
 
@@ -72,9 +78,8 @@ test('the flip leaves an unfilled gap, and the afterword preserves the finish', 
 test('the map entrance plays on first opening and not after a chapter reload', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 850 });
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
-	const map = progress(page);
-	const svg = map.getByRole('img', { name: 'The Pacific Crest Trail' });
-	const toggle = map.getByText('Trail map', { exact: true });
+	const svg = drawer(page).getByRole('img', { name: 'The Pacific Crest Trail' });
+	const toggle = mapTab(page);
 	const seen = () => page.evaluate(() => sessionStorage.getItem('pct-map-entrance'));
 
 	await page.goto(chapter('01-chapter-1'), { waitUntil: 'domcontentloaded' });
@@ -121,6 +126,67 @@ test('the map and prose share a centered desktop spread and the map opens on dem
 
 	await page.setViewportSize({ width: 390, height: 850 });
 	await expect(svg).toBeHidden();
-	await progress(page).getByText('Trail map', { exact: true }).click();
+	await expect(mapTab(page)).toHaveAccessibleName('Trail map · Mile 0');
+	await mapTab(page).click();
+	await expect(drawer(page)).toBeVisible();
 	await expect(svg).toBeVisible();
+
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await expect(drawer(page)).toHaveCount(0);
+	await expect(svg).toBeVisible();
+	await expect(mapTab(page)).toHaveCount(0);
+});
+
+test('the mobile map follows the story and closes without losing the reading position', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto(chapter('01-chapter-1'), { waitUntil: 'domcontentloaded' });
+	const tab = mapTab(page);
+	await expect(tab).toHaveAccessibleName('Trail map · Mile 0');
+	const initial = await tab.boundingBox();
+	const prose = await page.locator('article p').first().boundingBox();
+	if (!initial || !prose) throw new Error('Expected the map tab alongside the story');
+	expect(initial.width).toBeGreaterThanOrEqual(44);
+	expect(initial.x + initial.width).toBeLessThan(prose.x);
+
+	await scrollToBeat(page, 'Scissors Crossing');
+	await expect(tab).toHaveAccessibleName('Trail map · Mile 77.3');
+	expect((await tab.boundingBox())?.y).toBe(initial.y);
+	const walked = tab.locator('.trail-line > span');
+	await expect(walked).toHaveCSS('bottom', '0px');
+	const walkedSpan = await walked.boundingBox();
+	if (!walkedSpan) throw new Error('Expected the tab to mark the stretch already hiked');
+	expect(walkedSpan.height).toBeGreaterThan(1);
+
+	await scrollToBeat(page, 'Julian');
+	await expect(tab).toHaveAccessibleName('Trail map · Off trail');
+	expect((await walked.boundingBox())?.height).toBe(walkedSpan.height);
+	const y = await page.evaluate(() => window.scrollY);
+
+	await tab.click();
+	const panel = drawer(page);
+	await expect(panel.getByText('Julian', { exact: true })).toBeVisible();
+	await expect(panel.getByText('Off trail', { exact: true })).toBeVisible();
+	const story = page.locator('.story-pane');
+	await expect(story).toHaveCSS('filter', 'blur(6px)');
+	const back = panel.getByRole('button', { name: 'Close trail map' });
+	await expect(back).toBeFocused();
+	await back.click();
+	await expect(panel).toBeHidden();
+	await expect(tab).toBeFocused();
+	await expect(story).toHaveCSS('filter', 'none');
+	expect(await page.evaluate(() => window.scrollY)).toBe(y);
+
+	await tab.click();
+	await expect(panel).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(panel).toBeHidden();
+
+	await tab.click();
+	await expect(panel).toBeVisible();
+	await page.mouse.click(389, 400);
+	await expect(panel).toBeHidden();
+	expect(await page.evaluate(() => window.scrollY)).toBe(y);
 });
