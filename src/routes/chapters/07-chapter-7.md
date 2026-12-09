@@ -69,7 +69,7 @@ but the other two hadn't shown up.
 I had nothing to offer, so I continued my climb up the pass, exhausted beyond belief. As I climbed, I ate the food I had
 packed out. If anyone had seen me, it would have been an amusing sight - with me huffing and puffing while eating
 a burger. Instead, the darkness hid me well, and I didn't see any traces of other hikers until I made it to the border
-of legal dispersed camping at Thousand Island Lake. This was my first day hiking over 30 miles and setting up camp was a
+of legal dispersed camping at Thousand Island Lake. This was my first day hiking over 30 miles, and setting up camp was a
 challenge because of exhaustion and wind.
 
 <TrailPulse label="Donohue Pass · Yosemite" mile={930.8} walkedFrom={923.7} />

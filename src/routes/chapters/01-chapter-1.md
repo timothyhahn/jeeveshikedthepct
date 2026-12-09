@@ -101,7 +101,7 @@ The next day, we stepped north of town and watched the sun rise over the Anza-Bo
 enter.
 
 Seventeen miles later, we filled up on water at a questionable cistern and ate a quick dinner. As I left, a truck that
-was zooming by screeched to a halt, where a man poked his head out. Noticing my hiking attire, he asked me if I wanted
+was zooming by screeched to a halt, and a man poked his head out. Noticing my hiking attire, he asked me if I wanted
 an extremely cold beer. I declined, but he then tried offering an orange, which I happily agreed to as he got out and
 opened a cooler full of ice.
 
@@ -147,7 +147,7 @@ off the heat of the day.
 
 Eventually, we all got rides into Julian from local trail angels. One trail angel in particular, named Ghost, stood out
 to me. Once in Julian, we immediately stopped by Mom's, who provided all hikers carrying a PCT permit a free slice of
-pie, where I grabbed a table with Adventure Time, White Stripe, Little Hamster, and Butters. Little Hamster, whom I had
+pie. I grabbed a table with Adventure Time, White Stripe, Little Hamster, and Butters. Little Hamster, whom I had
 met under the bridge, and I convinced each other that we both had deserved a nice place in town to stay. We grabbed
 separate rooms at a local Airbnb, while the rest of my gang stayed at the lodge. We all met up later for Cinco de Mayo
 margaritas and dinner.
@@ -209,8 +209,8 @@ each day. The next few days were painful, as cramps wracked me with every step.
 
 <TrailPulse label="Mike’s Place" mile={127.3} walkedFrom={106.2} />
 
-Over the next two days we met Dylan - a wildland firefighter carrying a full-size chainsaw to raise awareness for mental
-health among firefighters, gratefully got water from caches at Mike's and Mary's, received trail magic from Lifeguard
+Over the next two days we met Dylan (a wildland firefighter carrying a full-size chainsaw to raise awareness for mental
+health among firefighters), gratefully got water from caches at Mike's and Mary's, received trail magic from Lifeguard
 and Zelda, and saw an abundance of rattlesnakes.
 
 <TrailPulse label="Paradise Valley Cafe" mile={151.8} walkedFrom={127.3} />

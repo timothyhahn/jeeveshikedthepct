@@ -19,7 +19,7 @@ We hiked together to Ramona Falls, and to my surprise, I found Foxy, Trippy, and
 as many others also skipped ahead to northern Oregon. Hikers who had already made it to northern Oregon by this point
 before the fires were vocally annoyed by the crowded conditions.
 
-Due to every reasonable campsite being taken, Magma, Shapes and I chose to spend most nights sleeping in the bushes
+Due to every reasonable campsite being taken, Magma, Shapes, and I chose to spend most nights sleeping in the bushes
 without setting up our tents. This was a challenge at times, as I was particularly attractive to the mosquitoes that
 swarmed at sunset. This practice, cowboy camping, was something I did do here and there, but the bugs had been too rough
 lately for this.
@@ -51,7 +51,7 @@ Cascade Locks had a small store and way too many hikers, so I purchased snacks a
 
 Together, Magma, Shapes, Foxy, Trippy, and Divebomb walked over the Bridge of the Gods, leaving Oregon for Washington.
 
-The trail remained crowded, and a few miles past our original campsite target Magma, Shapes, and I did our best to find
+The trail remained crowded, and a few miles past our original campsite target, Magma, Shapes, and I did our best to find
 any place we could squeeze ourselves in to sleep in. We started a rhythm where Magma would hike incredibly fast, but
 take a long nap around noon. Shapes would take lots of breaks because of knee troubles, but hike fairly quickly when he
 could. I instead took a more leisurely pace, but hiked from sunrise to sunset. Somehow, this perfectly worked out with
@@ -118,7 +118,7 @@ last few days, I finally took my first Ibuprofen on the entire trail.
 
 After a quick side trip to Old Snowy Mountain, Shapes and Magma caught up to me and we hiked together once again.
 Eventually, however, Shapes wanted to head on to White Pass, whereas Magma and I needed a nap. Upon waking up, I was
-feeling ill, but assured Magma I was fine, and she hiked on ahead.
+feeling ill but assured Magma I was fine, and she hiked on ahead.
 
 <TrailPulse label="White Pass" mile={2298.1} walkedFrom={2274.9} />
 

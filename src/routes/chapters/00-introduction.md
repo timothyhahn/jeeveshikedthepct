@@ -24,7 +24,7 @@ town to a point of interest to another town, which is definitely not the case. I
 matches my memories.
 
 I adapted much of my writing here from a daily online journal I kept. Originally, I planned on
-simply rewriting it, but found that the level of detail I wrote day by day varied. I also noticed
+simply rewriting it but found that the level of detail I wrote day by day varied. I also noticed
 that most entries began with "I woke up early."
 
 To save you from that, I've rewritten the entire experience from scratch. You may also assume from

@@ -15,7 +15,7 @@ imagined the end, I expected it to be at the Canadian border. I saw myself surro
 every single step of the PCT.
 
 When I actually got to the end, none of that was true. I showed up to the Timberline Lodge parking lot. It was filled
-with tourists and of the 2,650 miles of the PCT, I had to miss about 63 miles due to fire closures.
+with tourists. Of the 2,650 miles of the PCT, I had to miss about 63 miles due to fire closures.
 
 And yet, that single trick carried me so much farther than I ever thought I could make it.
 

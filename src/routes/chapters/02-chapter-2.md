@@ -78,7 +78,7 @@ made our way to the Mesa Wind Farm under the flower moon.
 
 ![Entering San Gorgonio](https://cdn.jeeveshikedthepct.com/images/436e8d92-e70d-46f8-88fb-3adf5b667a00.jpeg)
 
-Briefly, we hung out at Whitewater Preserve, a paradise in the otherwise bone dry desert and met Rich and Ben, two
+Briefly, we hung out at Whitewater Preserve, a paradise in the otherwise bone-dry desert, and met Rich and Ben, two
 Englishmen who were also hiking the trail. At Mission Creek, we attempted to get through the worst of it during the heat
 of the day. I diverged from the group and let them know I would wait it out until it got dark to catch up to them. This
 had me route finding through a narrow and confusing canyon in near pitch black conditions, which ended up worrying
@@ -180,7 +180,7 @@ Cajon Pass, we had our fill at the under renovation McDonald's and spent the nig
 steepest climb of the desert to the mountains overlooking Wrightwood.
 
 Despite carrying 7 liters of water, I found myself running out of water alarmingly fast. There was also no reliable
-water for this entire section, and worry set in. Thankfully, an overlanding vehicle offered us each a bottle of water
+water for this entire section, and worry set in. Thankfully, an overlanding vehicle offered us each a bottle of water,
 and a few miles past that we found a water cache that likely should not have been there, but we were excessively
 thankful for.
 

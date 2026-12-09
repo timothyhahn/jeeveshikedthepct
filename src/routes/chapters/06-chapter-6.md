@@ -21,7 +21,7 @@ hail, and lightning over the past few days. All of which I was happy to have avo
 
 <TrailPulse label="Glen Pass" mile={792.3} walkedFrom={788.6} />
 
-To avoid a slight chance of bad weather of our own, however, we hurried over Glen Pass and as we neared the top, the sky
+To avoid a slight chance of bad weather of our own, however, we hurried over Glen Pass, and as we neared the top, the sky
 turned from pleasant to warning of an imminent storm. Below us lay the gorgeous Rae Lakes, but we barely noticed them as
 thunder started to roar in the distance and hail began.
 
@@ -79,7 +79,7 @@ off and when I finally made it off the side of Mather Pass, fatigue hit me like 
 
 <TrailPulse label="Palisade Lakes" mile={821.7} walkedFrom={818} />
 
-I was able to stumble to Lower Palisades Lake, where everyone checked on me again. I insisted I was fine, and napped
+I was able to stumble to Lower Palisades Lake, where everyone checked on me again. I insisted I was fine and napped
 while the others fished nearby. When I awoke, it was dinner time, and we all set up camp at the lake, with thankfully
 fewer mosquitoes. As the night grew dark, Cool Rocks and I took a picture at Palisades Lake, looking back towards the
 pass.

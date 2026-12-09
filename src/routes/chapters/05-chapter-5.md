@@ -50,7 +50,7 @@ among the rocks, I quickly discarded my first campsite choice.
 
 ![Freezing behind Lefty and Willow](https://cdn.jeeveshikedthepct.com/images/8e0cd70f-db85-4e85-94cf-8f0297e61000.jpeg)
 
-The next morning was cloudy and frigid. This was the first day on trail without clear blue skies and we were glad for
+The next morning was cloudy and frigid. This was the first day on trail without clear blue skies, and we were glad for
 our warmer clothing. I unfortunately realized that I had eaten through my food much more quickly than I had expected,
 and while the exit to Bishop was only a few days away, we also wanted to add the optional trek to Mt Whitney - the
 highest point in the continental US.
@@ -66,7 +66,7 @@ we thought better of our original plan.
 
 Instead, we woke to a frozen and dark meadow just before sunrise and gingerly packed every extra layer of clothing and
 insulation we could as we began the steep climb up to the peak of Mt Whitney. Running out of food, I ate a single 
-poptart and saved the rest of my food for the following days and used what little energy I could muster to trudge up Mt 
+poptart, saved the rest of my food for the following days, and used what little energy I could muster to trudge up Mt
 Whitney, desperate for the sun to come out.
 
 On the way up, I met quite a few John Muir Trail hikers, as Mt Whitney is the southern terminus of that trail, and I did

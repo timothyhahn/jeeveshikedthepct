@@ -79,7 +79,7 @@ connections to the trail itself.
 
 <TrailPulse label="Back at Walker Pass" mile={652.5} jump />
 
-Back at Walker Pass, I shared my goods with the group, as well as Foxy and Trippy, and several other hikers I hadn't met
+Back at Walker Pass, I shared my goods with the group, Foxy and Trippy, and several other hikers I hadn't met
 yet. Car campers also joined us, and none of us could get solid rest with the level of noise they brought with them.
 
 ![](https://cdn.jeeveshikedthepct.com/images/4849b524-5f54-48cc-28d1-5ac3fa5e4600.jpeg)
@@ -98,8 +98,8 @@ yet. Car campers also joined us, and none of us could get solid rest with the le
 
 ![](https://cdn.jeeveshikedthepct.com/images/b07c9afd-8e63-46e9-e199-a32cb285dc00.jpeg)
 
-The climb out of Walker Pass was one of the most brutal of the desert, with many water sources being marked as poor;
-either contaminated with uranium, mosquito larvae, or flies. We picked the one surrounded by flies and I barely made it
+The climb out of Walker Pass was one of the most brutal of the desert, with many water sources being marked as poor:
+contaminated with uranium, mosquito larvae, or flies. We picked the one surrounded by flies and I barely made it
 there before running out of water.
 
 At the top of the next climb I found myself incredibly nauseous, possibly heat exhausted, and for the first time in a
@@ -126,7 +126,7 @@ brutal landscape, we all soaked in the last hours of our time in the desert sect
 As the trail briefly turned into roads leading to Kennedy Meadows, I teared up, incredibly proud of myself and knowing
 that if I could make it here, I could finish the entire thing.
 
-A surprise reunion with the Filipino family that we had met after San Jacinto amplified these emotions, who met us with
+A surprise reunion with the Filipino family that we had met after San Jacinto amplified these emotions. They greeted us with
 cooked food and treats, which we gratefully accepted.
 
 Kennedy Meadows, not much more than two competing general stores/restaurants surrounded by ranches, was an odd outpost.

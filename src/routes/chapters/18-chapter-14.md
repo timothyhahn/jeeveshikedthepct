@@ -50,7 +50,7 @@ up.
 She sat down and we briefly caught up, sharing plans for what we'd do once we returned to society, but she eventually
 needed to continue before the rain got worse. On the other side of the hill, I ran into her hiking group, also
 attempting this challenge. As we were traveling in different directions, the reunions with Cooking Mama and Ricochet
-were short, but sweet.
+were short but sweet.
 
 ![Barad-dûr, just casually hanging out in Oregon](https://cdn.jeeveshikedthepct.com/images/659d4591-257a-4e1b-dc52-3072e7f6f000.jpeg)
 
@@ -81,7 +81,7 @@ was a resort nearby that hikers normally resupplied at, but it was closed at thi
 
 Expecting nothing, I stuck out my thumb on the westbound side of the highway, doing my best to show how pathetic and
 soaked I was. Before too long, a woman picked me up on the condition that I'd monitor her puppies in the back seat. She
-drove me to Medford, where I was able to pick up new batteries and dispose of my old ones properly, and paid for a very
+drove me to Medford, where I was able to pick up new batteries and dispose of my old ones properly. I paid for a very
 expensive Lyft ride back to trail.
 
 ![Getting a hitch with some adorable pups](https://cdn.jeeveshikedthepct.com/images/3b2cd2ff-1aff-4c7a-7f82-3b759531ad00.jpeg)
@@ -199,7 +199,7 @@ Past Ollalie, which was closing for the season, my feet went from excruciating p
 
 <TrailPulse label="Warm Springs" mile={2075} walkedFrom={2048.7} />
 
-There was no way to prevent blisters and the constant downpour made me concerned about trench foot.
+There was no way to prevent blisters, and the constant downpour made me concerned about trench foot.
 
 <TrailPulse label="Timothy Lake" mile={2081.2} walkedFrom={2075} />
 

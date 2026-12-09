@@ -29,4 +29,4 @@ Dobby. As I had shipped out my resupply and was ready to start hiking again, how
 <TrailPulse label="Timberline Lodge" mile={2100} jump />
 
 Little Hamster graciously drove myself, Floss, Magma, and Shapes to Timberline Lodge, dropping Floss off at Government
-Camp on the way, where we once again restarted our hike northbound.
+Camp on the way. At Timberline Lodge, the rest of us resumed hiking north.

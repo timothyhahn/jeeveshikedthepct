@@ -101,8 +101,8 @@ had been ahead of me almost the entire trail and wished me the best of luck, war
 <TrailPulse label="Rock Pass" mile={2642.2} walkedFrom={2625.2} />
 
 Walking into the Pasaytan Wilderness, I looked at the border, where the smoke clouds made an eerie scene. I
-congratulated a few more hikers I knew on their way back to the border, including White Stripe, who decided not to stay
-in Mazama.
+congratulated a few more hikers I knew who were on their way back from the border, including White Stripe, who decided
+not to stay in Mazama.
 
 Around 15 miles from the Canadian border, I was making great time when I saw a hiker I had been around for most of
 Washington. I was about to congratulate him on reaching the monument when I noticed his sullen demeanor, and he informed

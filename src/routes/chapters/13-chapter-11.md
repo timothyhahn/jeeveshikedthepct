@@ -17,7 +17,7 @@ generously.
 
 <TrailPulse label="Back at Chinook Pass" mile={2327} jump />
 
-Leaving Chinook Pass I passed several lakes, but skipped them as water sources. I rarely trust stagnant lakes near
+Leaving Chinook Pass, I passed several lakes but skipped them as water sources. I rarely trust stagnant lakes near
 trailheads, as they are often where illnesses thrive.
 
 The trail was surprisingly empty when I returned, due to PCT Trail Days happening back in Cascade Locks. As a
@@ -29,8 +29,8 @@ losing several days in Yakima, however, I continued hiking.
 Passing the Mike Ulrich hut, I found a few other hikers, but otherwise, I hiked alone through forest roads. I barely had
 the energy to struggle up even these relatively small hills, but my stomach was able to keep it together.
 
-As I approached Snoqualmie Pass, the trail increased in rockiness. Despite being mostly downhill, my feet were getting
-torn up and had once again swollen another shoe size past what they already had swollen to.
+As I approached Snoqualmie Pass, the trail increased in rockiness. Even though the trail was mostly downhill, my feet were getting torn up
+and had swollen by another shoe size.
 
 I also came across many day hikers, which wasn't common so far on the PCT. Because of this, I took extra precautions to
 avoid the lakes and stuck to running inlets as my water sources.

@@ -51,11 +51,11 @@ croquettes, I carefully navigated the next dozen-ish miles that strayed from the
 and found the only safe spot in a burn to camp that night.
 
 The next day was Memorial Day, which I only realized once I reached a fire station that allowed hikers to rest and
-refill our water bottles on the side of a busy highway. I chatted briefly with OJ and Buggy, before pushing forward to
+refill our water bottles on the side of a busy highway. I chatted briefly with OJ and Buggy before pushing forward to
 find one of my favorite campsites of the desert, hidden well off trail and commanding a 360 view of the desert valley
 below.
 
-Similar to the fire station, the next day brought me to a ranger station where I could refill my water and I met Yeezus,
+The next day I reached a ranger station where I could refill my water again, and I met Yeezus,
 who was struggling hard with his ankles.
 
 <TrailPulse label="Acton" mile={444.3} walkedFrom={377.9} />
@@ -121,7 +121,7 @@ and they were able to bring back a much larger load of trail magic.
 
 After this, I napped in the shade, fending off flies, until a woman stomped through, asking if she could escape the
 flies here with me. I agreed, and I found out that Cool Rocks had been hiking with my trail family. Eventually, Ant Man,
-Black Widow, Willow, Giggles, and Dylan, along with newcomer Hawkeye arrived. We stayed at a nearby ostrich farm and
+Black Widow, Willow, Giggles, and Dylan, along with newcomer Hawkeye, arrived. We stayed at a nearby ostrich farm and
 enjoyed our reunion.
 
 ![](https://cdn.jeeveshikedthepct.com/images/e9a1aa97-42b1-415e-5e5c-8636735fea00.jpeg)
@@ -171,14 +171,14 @@ empty expanse of almost nothing, as we would hike by the LA aqueduct, with no wa
 ![](https://cdn.jeeveshikedthepct.com/images/647c5cfa-e1fc-47bb-78bf-3fdebed56000.jpeg)
 
 Many at Hikertown choose to do this hike at night, so we attempted to sleep during the day and marched off into the
-night, following Hawkeye, Cool Rocks, and OJ and followed by Foxy, Trippy, and Divebomb, and joined by Wild Child. The
+night, following Hawkeye, Cool Rocks, and OJ; followed by Foxy, Trippy, and Divebomb; and joined by Wild Child. The
 night was spent hiking flat nothingness, until we reached the wind farms, where the eerie blinking glow of the windmills
 brought the atmosphere of a post apocalyptic wasteland inhabited by robotic giants.
 
 At around 4 AM, we found "the perfect" Joshua tree, where we took a photo with our glow sticks turned on. Shortly
 afterward, we crashed into some rattlesnake-infested bushes.
 
-The next two days led us through some of the windiest parts of the trail, constantly fighting to stand up straight. I
+For the next two days, we hiked through some of the windiest parts of the trail, constantly fighting to stand up straight. I
 had also developed some painful blisters and the final descent into the road where I'd hitch into Tehachapi found me
 slowed to a gentle crawl. Eventually, somehow, I made it to the road crossing and limped into the town of Tehachapi.
 
