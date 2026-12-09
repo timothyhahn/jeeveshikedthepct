@@ -44,15 +44,57 @@ export function sweepCoverage(
 	return mergeSpans([...target, ...remaining]);
 }
 
-/** A single dashed overlay over the normalized SVG path; gaps stay unpainted. */
-export function coverageDashes(spans: readonly TrailSpan[]): string {
-	const dash = [0];
-	let end = 0;
-	for (const [from, to] of spans) {
-		dash.push(from - end, to - from);
-		end = to;
+/** Slice the generated trail polyline into solid paths, one per walked span. */
+export function createTrailOverlay(path: string): (spans: readonly TrailSpan[]) => string {
+	if (!path.startsWith('M')) throw new Error('Expected a trail polyline');
+	const points: [number, number][] = [];
+	const distances = [0];
+	for (const coordinate of path.slice(1).trim().split(/\s+/)) {
+		const [x, y, ...extra] = coordinate.split(',').map(Number);
+		if (!Number.isFinite(x) || !Number.isFinite(y) || extra.length) {
+			throw new Error('Invalid point in the trail polyline');
+		}
+		const last = points[points.length - 1];
+		if (last) {
+			const length = Math.hypot(x - last[0], y - last[1]);
+			if (!length) continue;
+			distances.push(distances[distances.length - 1] + length);
+		}
+		points.push([x, y]);
 	}
-	// Finish with a gap that prevents the dash sequence from repeating on the trail.
-	dash.push(2 - end);
-	return dash.join(' ');
+
+	const total = distances[distances.length - 1];
+	if (!total) throw new Error('Expected a trail with nonzero length');
+
+	function segmentAt(distance: number) {
+		return Math.max(
+			1,
+			distances.findIndex((end) => end >= distance)
+		);
+	}
+
+	function pointAt(end: number, distance: number) {
+		const [x, y] = points[end - 1];
+		const [ex, ey] = points[end];
+		const t = (distance - distances[end - 1]) / (distances[end] - distances[end - 1]);
+		return [x + t * (ex - x), y + t * (ey - y)];
+	}
+
+	return (spans) => {
+		let overlay = '';
+		for (const [from, to] of spans) {
+			const start = Math.max(0, from) * total;
+			const end = Math.min(1, to) * total;
+			if (start >= end) continue;
+			const first = segmentAt(start);
+			const last = segmentAt(end);
+			const slice = [pointAt(first, start)];
+			for (let i = first; i < last; i++) {
+				if (distances[i] > start) slice.push(points[i]);
+			}
+			slice.push(pointAt(last, end));
+			overlay += `M${slice.map((point) => point.map((n) => Math.round(n * 1000) / 1000).join(',')).join(' ')}`;
+		}
+		return overlay;
+	};
 }

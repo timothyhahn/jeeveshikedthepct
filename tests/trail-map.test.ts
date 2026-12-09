@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 const chapter = (slug: string) => `/chapters/${slug}/`;
 const progress = (page: Page) => page.getByRole('complementary', { name: 'Trail progress' });
 const fill = (page: Page) => progress(page).locator('path.walked');
-const coverage = async (page: Page) => (await fill(page).getAttribute('stroke-dasharray')) ?? '';
+const coverage = async (page: Page) => (await fill(page).getAttribute('d')) ?? '';
+const segments = (path: string) => path.split('M').slice(1);
 
 async function read(page: Page, label: string) {
 	await page.locator(`[data-trail-beat="${label}"]`).evaluate((anchor) => {
@@ -23,15 +24,15 @@ test('coverage grows, pauses in town, and carries between chapters', async ({ pa
 	await read(page, 'Scissors Crossing');
 	const crossing = await coverage(page);
 	await read(page, 'Julian');
-	await expect(fill(page)).toHaveAttribute('stroke-dasharray', crossing);
+	await expect(fill(page)).toHaveAttribute('d', crossing);
 	await read(page, 'Lake Morena');
-	await expect(fill(page)).not.toHaveAttribute('stroke-dasharray', crossing);
+	await expect(fill(page)).not.toHaveAttribute('d', crossing);
 
 	await read(page, 'Paradise Valley Cafe');
 	const desert = await coverage(page);
 	await page.goto(chapter('02-chapter-2'), { waitUntil: 'domcontentloaded' });
 	await expect(progress(page).getByText('Idyllwild', { exact: true })).toBeVisible();
-	await expect(fill(page)).toHaveAttribute('stroke-dasharray', desert);
+	await expect(fill(page)).toHaveAttribute('d', desert);
 });
 
 test('the flip leaves an unfilled gap, and the afterword preserves the finish', async ({
@@ -45,29 +46,27 @@ test('the flip leaves an unfilled gap, and the afterword preserves the finish', 
 
 	await page.goto(chapter('10-intermission-1'), { waitUntil: 'domcontentloaded' });
 	await read(page, 'Timberline Lodge');
-	await expect(fill(page)).toHaveAttribute('stroke-dasharray', california);
+	await expect(fill(page)).toHaveAttribute('d', california);
 	await page.goto(chapter('11-chapter-10'), { waitUntil: 'domcontentloaded' });
 	await read(page, 'Bridge of the Gods');
-	const flipped = (await coverage(page)).split(' ').map(Number);
-	expect(flipped).toHaveLength(6);
-	expect(flipped[3]).toBeGreaterThan(0);
+	const flipped = segments(await coverage(page));
+	expect(flipped).toHaveLength(2);
 
 	await page.goto(chapter('14-chapter-12'), { waitUntil: 'domcontentloaded' });
 	await read(page, 'Fire closure · turnaround');
 	const north = await coverage(page);
 	await read(page, 'Back at Harts Pass');
-	await expect(fill(page)).toHaveAttribute('stroke-dasharray', north);
+	await expect(fill(page)).toHaveAttribute('d', north);
 
 	await page.goto(chapter('18-chapter-14'), { waitUntil: 'domcontentloaded' });
 	await read(page, 'Timberline Lodge · finish');
 	const finish = await coverage(page);
-	const spans = finish.split(' ').map(Number);
-	expect(spans).toHaveLength(6);
-	expect(spans[3]).toBeGreaterThan(0);
-	expect(spans[3]).toBeLessThan(flipped[3]);
+	const spans = segments(finish);
+	expect(spans).toHaveLength(2);
+	expect(spans[0].split(' ').length).toBeGreaterThan(flipped[0].split(' ').length);
 	await page.goto(chapter('19-afterword'), { waitUntil: 'domcontentloaded' });
 	await expect(progress(page).getByText('Mile 2100', { exact: true })).toBeVisible();
-	await expect(fill(page)).toHaveAttribute('stroke-dasharray', finish);
+	await expect(fill(page)).toHaveAttribute('d', finish);
 });
 
 test('the map entrance plays on first opening and not after a chapter reload', async ({ page }) => {
@@ -92,6 +91,15 @@ test('the map entrance plays on first opening and not after a chapter reload', a
 	await expect(svg).toBeVisible();
 	await expect(svg).not.toHaveClass(/\bentering\b/);
 	expect(await seen()).toBe('1');
+
+	// Idyllwild shows only the single southern span completed in Chapter 1.
+	await expect(fill(page)).toHaveCSS('stroke-dasharray', 'none');
+	expect(segments(await coverage(page))).toHaveLength(1);
+	const fraction = await fill(page).evaluate((path: SVGPathElement) => {
+		const route = path.ownerSVGElement?.querySelector<SVGPathElement>('path.trail');
+		return path.getTotalLength() / (route?.getTotalLength() ?? 0);
+	});
+	expect(fraction).toBeCloseTo(0.05, 3);
 });
 
 test('the map and prose share a centered desktop spread and the map opens on demand on phones', async ({

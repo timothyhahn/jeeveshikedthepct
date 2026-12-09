@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import map from '$lib/data/pct-map.json';
-	import { coverageDashes, type TrailSpan } from '$lib/trail-coverage';
+	import { createTrailOverlay, type TrailSpan } from '$lib/trail-coverage';
 
 	export let covered: TrailSpan[] = [];
 
 	const { frame, states, labels, trail } = map;
+	const drawWalked = createTrailOverlay(trail);
 	let entering = false;
-	$: dashes = coverageDashes(covered);
+	$: walked = drawWalked(covered);
 
 	onMount(() => {
 		try {
@@ -47,8 +48,8 @@
 	{/each}
 	<path d={trail} pathLength="1" class="trail-halo" />
 	<path d={trail} pathLength="1" class="trail" />
-	{#if covered.length}
-		<path d={trail} pathLength="1" stroke-dasharray={dashes} class="walked" />
+	{#if walked}
+		<path d={walked} class="walked" />
 	{/if}
 </svg>
 
