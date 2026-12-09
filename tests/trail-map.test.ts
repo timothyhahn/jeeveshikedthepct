@@ -94,7 +94,9 @@ test('the map entrance plays on first opening and not after a chapter reload', a
 	expect(await seen()).toBe('1');
 });
 
-test('the map fits beside desktop prose and opens on demand on phones', async ({ page }) => {
+test('the map and prose share a centered desktop spread and the map opens on demand on phones', async ({
+	page
+}) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto(chapter('01-chapter-1'), { waitUntil: 'domcontentloaded' });
 	const svg = progress(page).getByRole('img', { name: 'The Pacific Crest Trail' });
@@ -103,6 +105,11 @@ test('the map fits beside desktop prose and opens on demand on phones', async ({
 	const prose = await page.locator('article p').first().boundingBox();
 	if (!drawing || !prose) throw new Error('Map and story must be visible');
 	expect(drawing.x + drawing.width).toBeLessThan(prose.x);
+	const mapPane = await page.locator('.map-pane').boundingBox();
+	const storyPane = await page.locator('.story-pane').boundingBox();
+	if (!mapPane || !storyPane) throw new Error('Expected both panes in the spread');
+	expect(mapPane.width / (mapPane.width + storyPane.width)).toBeCloseTo(0.4, 2);
+	expect((mapPane.x + storyPane.x + storyPane.width) / 2).toBeCloseTo(720, 0);
 
 	await page.setViewportSize({ width: 390, height: 850 });
 	await expect(svg).toBeHidden();

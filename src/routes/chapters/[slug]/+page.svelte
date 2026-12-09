@@ -21,33 +21,52 @@
 	<title>Jeeves Hiked the PCT: {data.title}</title>
 </svelte:head>
 
-<div class="relative">
-	{#if data.trailMap && story}
-		{#await import('$lib/components/TrailCompanion.svelte') then { default: TrailCompanion }}
-			<svelte:component this={TrailCompanion} {story} chapter={data.slug} />
-		{/await}
+<div class:chapter-spread={data.trailMap}>
+	{#if data.trailMap}
+		<div class="map-pane">
+			{#if story}
+				{#await import('$lib/components/TrailCompanion.svelte') then { default: TrailCompanion }}
+					<svelte:component this={TrailCompanion} {story} chapter={data.slug} />
+				{/await}
+			{/if}
+		</div>
 	{/if}
-	<article bind:this={story}>
-		<header class="reading-measure pt-7 sm:pt-14">
-			<div class="mb-5 h-1 w-12 rounded-full {accent}" aria-hidden="true"></div>
-			<h1 class="story-title">{data.title}</h1>
-		</header>
-		<svelte:component this={data.content} />
-	</article>
+	<div class="story-pane">
+		<article bind:this={story}>
+			<header class="reading-measure pt-7 sm:pt-14">
+				<div class="mb-5 h-1 w-12 rounded-full {accent}" aria-hidden="true"></div>
+				<h1 class="story-title">{data.title}</h1>
+			</header>
+			<svelte:component this={data.content} />
+		</article>
+
+		<ChapterNav
+			previous={data.previousChapter
+				? {
+						href: `/chapters/${data.previousChapter}`,
+						label: 'Previous',
+						part: data.previousChapterSection
+					}
+				: undefined}
+			next={data.nextChapter
+				? { href: `/chapters/${data.nextChapter}`, label: 'Next', part: data.nextChapterSection }
+				: undefined}
+			reload
+		/>
+	</div>
 </div>
 
-<ChapterNav
-	previous={data.previousChapter
-		? {
-				href: `/chapters/${data.previousChapter}`,
-				label: 'Previous',
-				part: data.previousChapterSection
-			}
-		: undefined}
-	next={data.nextChapter
-		? { href: `/chapters/${data.nextChapter}`, label: 'Next', part: data.nextChapterSection }
-		: undefined}
-	reload
-/>
-
 <ImageLightbox />
+
+<style>
+	@media screen and (min-width: 75rem) and (min-height: 34rem) {
+		.chapter-spread {
+			--spread-width: min(89rem, calc(100vw - 2 * clamp(1.25rem, 3vw, 2.5rem)));
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			column-gap: clamp(1.5rem, 2.8vw, 3rem);
+			width: var(--spread-width);
+			margin-inline-start: calc((100% - var(--spread-width)) / 2);
+		}
+	}
+</style>

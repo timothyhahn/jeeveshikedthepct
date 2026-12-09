@@ -51,7 +51,7 @@
 			};
 		});
 
-		const desktop = window.matchMedia('(min-width: 90rem) and (min-height: 28rem)');
+		const desktop = window.matchMedia('screen and (min-width: 75rem) and (min-height: 34rem)');
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		let scrollFrame = 0;
 		let motionFrame = 0;
@@ -193,31 +193,17 @@
 		max-width: 21rem;
 	}
 
-	@media (min-width: 90rem) and (min-height: 28rem) {
+	@media screen and (min-width: 75rem) and (min-height: 34rem) {
 		.trail-companion {
-			position: absolute;
-			inset-block: 0;
-			--edge-space: clamp(1rem, 10vw - 8rem, 3rem);
-			--prose-gap: clamp(0.75rem, 10vw - 8.25rem, 3rem);
-			--rail-width: calc((100vw - 56rem) / 2 - var(--edge-space) - var(--prose-gap));
-			--caption-height: 4rem;
-			--graphic-width: min(
-				var(--rail-width),
-				22rem,
-				/* Leave room for the site header before the rail becomes sticky. */
-					calc((100dvh - 6.5rem - var(--caption-height)) / var(--map-aspect))
-			);
-			right: calc(100% - 2rem + var(--prose-gap));
-			width: var(--rail-width);
-			z-index: 1;
+			--map-drop: clamp(1.5rem, calc(16dvh - 4.25rem), 5rem);
+			height: 100%;
+			padding-block-start: var(--map-drop);
 		}
 
 		details {
 			position: sticky;
-			top: max(
-				1rem,
-				calc((100dvh - var(--graphic-width) * var(--map-aspect) - var(--caption-height)) / 2)
-			);
+			top: calc(clamp(2rem, 7dvh, 4.75rem) + var(--map-drop));
+			max-width: none;
 		}
 
 		summary {
@@ -225,7 +211,11 @@
 		}
 
 		.map-graphic {
-			width: var(--graphic-width);
+			width: min(
+				88%,
+				22rem,
+				calc(min(68dvh, 100dvh - 10.5rem - var(--map-drop)) / var(--map-aspect))
+			);
 			margin-inline: auto;
 		}
 
