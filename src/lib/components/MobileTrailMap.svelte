@@ -9,16 +9,28 @@
 
 	let drawer: HTMLDialogElement;
 	let trigger: HTMLButtonElement;
+	let restoreFocus = true;
 
 	function openMap() {
+		restoreFocus = true;
 		drawer.showModal();
 		open = true;
+	}
+
+	function dismissMap(viaKeyboard: boolean) {
+		restoreFocus = viaKeyboard;
+		drawer.close();
 	}
 
 	function onClose() {
 		if (drawer.open) return;
 		open = false;
-		trigger.focus({ preventScroll: true });
+		if (restoreFocus) {
+			trigger.focus({ preventScroll: true });
+		} else {
+			// Safari can leave a focus-visible ring after returning from a touch dismissal.
+			trigger.blur();
+		}
 	}
 </script>
 
@@ -56,7 +68,7 @@
 	class="map-drawer bg-transparent text-jeeves-900 dark:text-jeeves-100"
 	on:close={onClose}
 	on:pointerdown={(event) => {
-		if (event.target === drawer) drawer.close();
+		if (event.target === drawer) dismissMap(false);
 	}}
 >
 	<h2 id="chapter-trail-map-title" class="sr-only">Trail map</h2>
@@ -64,7 +76,7 @@
 		type="button"
 		class="back-arrow grid size-11 cursor-pointer place-items-center rounded-full hover:bg-jeeves-200/70 dark:hover:bg-jeeves-800/70"
 		aria-label="Close trail map"
-		on:click={() => drawer.close()}
+		on:click={(event) => dismissMap(event.detail === 0)}
 	>
 		<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
 			<path

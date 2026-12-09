@@ -173,7 +173,7 @@ test('the mobile map follows the story and closes without losing the reading pos
 	await expect(story).toHaveCSS('filter', 'blur(6px)');
 	const back = panel.getByRole('button', { name: 'Close trail map' });
 	await expect(back).toBeFocused();
-	await back.click();
+	await page.keyboard.press('Enter');
 	await expect(panel).toBeHidden();
 	await expect(tab).toBeFocused();
 	await expect(story).toHaveCSS('filter', 'none');
@@ -189,4 +189,28 @@ test('the mobile map follows the story and closes without losing the reading pos
 	await page.mouse.click(389, 400);
 	await expect(panel).toBeHidden();
 	expect(await page.evaluate(() => window.scrollY)).toBe(y);
+});
+
+test.describe('touch controls', () => {
+	test.use({ hasTouch: true });
+
+	test('dismissing the map by touch clears the tab highlight', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.goto(chapter('01-chapter-1'), { waitUntil: 'domcontentloaded' });
+		const tab = mapTab(page);
+		const panel = drawer(page);
+
+		await tab.tap();
+		await panel.getByRole('button', { name: 'Close trail map' }).tap();
+		await expect(tab).toHaveAttribute('aria-expanded', 'false');
+		await expect(tab).not.toBeFocused();
+		await expect(tab).toHaveCSS('outline-style', 'none');
+
+		await tab.tap();
+		await expect(panel).toBeVisible();
+		await page.touchscreen.tap(389, 400);
+		await expect(tab).toHaveAttribute('aria-expanded', 'false');
+		await expect(tab).toHaveCSS('outline-style', 'none');
+	});
 });
